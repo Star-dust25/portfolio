@@ -1,11 +1,539 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Diego Garcia | Software Developer Portfolio">
+  <Header />
+
+  <main class="main-content">
+    <!-- Hero -->
+    <section id="hero" class="hero container">
+      <div class="hero-content">
+        <h2 class="greeting">Hi, I'm</h2>
+        <h1 class="title">Diego Alexander Garcia Espinoza</h1>
+        <h3 class="subtitle">
+          Systems & Informatics Engineering Student | Full Stack Developer
+        </h3>
+        <p class="description">
+          Currently in my 8th cycle, I specialize in building robust web
+          applications with clean architecture (DDD), scalable backend APIs, and
+          modern frontend interfaces. I turn complex problems into elegant,
+          maintainable code.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="section surface-alt">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              As a passionate engineering student, my focus is on creating
+              software that not only looks great but is structurally sound under
+              the hood. I strongly advocate for best practices, Domain-Driven
+              Design, and accessible user interfaces (AAA).
+            </p>
+            <p>
+              Whether I am designing a complex relational database in
+              PostgreSQL, writing business logic in Java Spring Boot, or
+              crafting responsive SPAs with Angular and Astro, my goal is always
+              the same: delivering high-quality, scalable solutions.
+            </p>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-number">640+</span>
+              <span class="stat-label">GitHub Commits</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">8th</span>
+              <span class="stat-label">Academic Cycle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="section">
+      <div class="container">
+        <h2 class="section-title">Stack</h2>
+        <div class="stack-categories">
+          <div class="stack-category">
+            <h3>Languages</h3>
+            <div class="stack-grid">
+              <div class="skill-card">
+                <img src="./src/assets/icons/Java.svg" alt="Java" />
+                <span class="skill-name">Java</span>
+              </div>
+
+              <div class="skill-card">
+                <img src="./src/assets/icons/TypeScript.svg" alt="TypeScript" />
+                <span class="skill-name">TypeScript</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/CS.svg" alt="C#" />
+                <span class="skill-name">C#</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Golang.svg" alt="Go" />
+                <span class="skill-name">Go</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Python-Dark.svg" alt="Python" />
+                <span class="skill-name">Python</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-category">
+            <h3>Backend & Databases</h3>
+            <div class="stack-grid">
+              <div class="skill-card">
+                <img
+                  src="./src/assets/icons/Spring-Dark.svg"
+                  alt="Spring Boot"
+                />
+                <span class="skill-name">Spring Boot</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Dotnet.svg" alt=".NET" />
+                <span class="skill-name">.NET</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/NodeJS-Dark.svg" alt="Node.js" />
+                <span class="skill-name">Node.js</span>
+              </div>
+              <div class="skill-card">
+                <img
+                  src="./src/assets/icons/PostgreSQL-Dark.svg"
+                  alt="PostgreSQL"
+                />
+                <span class="skill-name">PostgreSQL</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/MongoDB.svg" alt="MongoDB" />
+                <span class="skill-name">MongoDB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-category">
+            <h3>Frontend & UI</h3>
+            <div class="stack-grid">
+              <div class="skill-card">
+                <img src="./src/assets/icons/Angular-Dark.svg" alt="Angular" />
+                <span class="skill-name">Angular</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/React-Dark.svg" alt="React" />
+                <span class="skill-name">React</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Astro.svg" alt="Astro" />
+                <span class="skill-name">Astro</span>
+              </div>
+              <div class="skill-card">
+                <img
+                  src="./src/assets/icons/TailwindCSS-Dark.svg"
+                  alt="Tailwind CSS"
+                />
+                <span class="skill-name">Tailwind Css</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-category">
+            <h3>Cloud & Tools</h3>
+            <div class="stack-grid">
+              <div class="skill-card">
+                <img src="./src/assets/icons/AWS-Dark.svg" />
+                <span class="skill-name">AWS</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Docker.svg" />
+                <span class="skill-name">Docker</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Git.svg" />
+                <span class="skill-name">Git</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Github-Dark.svg" />
+                <span class="skill-name">GitHub</span>
+              </div>
+              <div class="skill-card">
+                <img src="./src/assets/icons/Linux-Dark.svg" />
+                <span class="skill-name">Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <section id="projects" class="section surface-alt">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-image-placeholder"></div>
+              <div class="project-info">
+                <h3 class="project-title">Condominium Management API</h3>
+                <p class="project-desc">
+                  A robust REST API for residential management. Features secure
+                  JWT authentication, role-based access control, incident
+                  tracking, and AI integration. Built with Domain-Driven Design
+                  (DDD).
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Java 21</span>
+                  <span class="tag">Spring Boot 3</span>
+                  <span class="tag">PostgreSQL</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image-placeholder"></div>
+              <div class="project-info">
+                <h3 class="project-title">Condominium SPA Dashboard</h3>
+                <p class="project-desc">
+                  A modern Single Page Application serving as the UI for the
+                  condominium platform. Includes real-time WebSocket
+                  notifications, interactive charts, and dynamic role-based
+                  routing.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Angular 20</span>
+                  <span class="tag">TypeScript 5.9</span>
+                  <span class="tag">RxJS</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container contact-container">
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="contact-text">
+            Whether you want to discuss software architecture, cloud
+            technologies, or potential opportunities, my inbox is always open.
+          </p>
+          <div class="contact-actions">
+            <a
+              href="mailto:stardust.axl25@gmail.com"
+              class="btn btn-primary btn-large">Send Email</a
+            >
+            <a
+              href="https://www.linkedin.com/in/diego-alexander-garcia-espinoza/"
+              target="_blank"
+              class="btn btn-secondary btn-large">LinkedIn Profile</a
+            >
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <style>
+    /* Hero Section */
+    .main-content {
+      padding-top: 80px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .greeting {
+      font-size: 1.25rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+
+    .title {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      color: var(--text-highlight);
+      margin-bottom: 1rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .description {
+      font-size: 1.125rem;
+      color: var(--text-normal);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* Componente: Botones */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--text-highlight);
+      color: var(--bg-base);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--text-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-highlight);
+      border-color: var(--border-400);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-highlight);
+      background-color: var(--surface-50);
+    }
+
+    .btn-large {
+      padding: 1rem 3rem;
+      font-size: 1.125rem;
+    }
+
+    /* Super */
+    .surface-alt {
+      background-color: var(--surface-50);
+      border-top: 1px solid var(--border-300);
+      border-bottom: 1px solid var(--border-300);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.125rem;
+      color: var(--text-light);
+    }
+
+    .stat-card {
+      background-color: var(--surface-100);
+      border: 1px solid var(--border-300);
+      padding: 3rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-400);
+    }
+
+    .stat-number {
+      font-size: 4.5rem;
+      color: var(--text-highlight);
+      line-height: 1;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.875rem;
+    }
+
+    /* Stack */
+    .stack-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .stack-category h3 {
+      font-size: 1.5rem;
+      color: var(--text-highlight);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-300);
+      padding-bottom: 0.5rem;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background-color: var(--surface-100);
+      border: 1px solid var(--border-300);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--text-light);
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .skill-card img {
+      width: 3.5rem;
+      height: 3.5rem;
+      object-fit: contain;
+    }
+
+    .skill-card:hover {
+      background-color: var(--surface-200);
+      border-color: var(--border-400);
+      color: var(--text-highlight);
+      transform: translateY(-3px);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface-100);
+      border: 1px solid var(--border-300);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-400);
+      background-color: var(--surface-200);
+      transform: translateY(-5px);
+    }
+
+    .project-image-placeholder {
+      height: 220px;
+      background-color: var(--border-300);
+      border-bottom: 1px solid var(--border-300);
+    }
+
+    .project-info {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      flex-grow: 1;
+      font-size: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      background-color: var(--surface-50);
+      border: 1px solid var(--border-400);
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Contact */
+    .contact-container {
+      text-align: center;
+      max-width: 600px;
+      padding: 4rem 0;
+    }
+
+    .contact-text {
+      color: var(--text-light);
+      font-size: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .title {
+        font-size: 3rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</BaseLayout>

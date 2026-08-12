@@ -1,0 +1,103 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Portafolio profesional y creativo" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+	:root {
+		--bg-base: #000000;
+		--surface-50: #0A0A0A;
+		--surface-100: #171717;
+		--surface-200: #262626;
+		--border-300: #373737;
+		--border-400: #525252;
+		--text-muted: #8A8A8A;
+		--text-normal: #A3A3A3;
+		--text-light: #D4D4D4;
+		--text-highlight: #FAFAFA;
+	}
+
+	*, *::before, *::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	html {
+		font-family: 'Oswald', sans-serif;
+		background-color: var(--bg-base);
+		color: var(--text-normal);
+		scroll-behavior: smooth;
+	}
+
+	body {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		color: var(--text-highlight);
+		line-height: 1.2;
+		font-weight: 500;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.3s ease;
+	}
+
+	a:hover {
+		color: var(--text-highlight);
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	/* Utilidades generales de espaciado y contenedor */
+	.container {
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+
+	.section {
+		padding: 6rem 0;
+	}
+
+	.section-title {
+		font-size: 2.5rem;
+		margin-bottom: 3rem;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+</style>
