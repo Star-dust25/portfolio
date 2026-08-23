@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import card1 from "../assets/card_1.jpg";
+import card2 from "../assets/card_2.jpg";
 ---
 
 <BaseLayout title="Diego Garcia | Software Developer Portfolio">
@@ -184,37 +187,40 @@ import Header from "../components/Header.astro";
           <h2 class="section-title">Projects</h2>
           <div class="projects-grid">
             <article class="project-card">
-              <div class="project-image-placeholder"></div>
-              <div class="project-info">
-                <h3 class="project-title">Condominium Management API</h3>
-                <p class="project-desc">
-                  A robust REST API for residential management. Features secure
-                  JWT authentication, role-based access control, incident
-                  tracking, and AI integration. Built with Domain-Driven Design
-                  (DDD).
-                </p>
-                <div class="project-tags">
-                  <span class="tag">Java 21</span>
-                  <span class="tag">Spring Boot 3</span>
-                  <span class="tag">PostgreSQL</span>
-                </div>
+              <div class="project-image-wrapper">
+                <Image src={card1} alt="Condominium Frontend App" class="project-image" />
               </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-image-placeholder"></div>
               <div class="project-info">
-                <h3 class="project-title">Condominium SPA Dashboard</h3>
+                <h3 class="project-title">Condominium Frontend App</h3>
                 <p class="project-desc">
-                  A modern Single Page Application serving as the UI for the
-                  condominium platform. Includes real-time WebSocket
-                  notifications, interactive charts, and dynamic role-based
-                  routing.
+                  Modern and interactive Single Page Application (SPA) for the condominium management platform. Enables handling of incidents, packages, and reservations with a modular architecture (DDD), dynamic roles, and real-time communications.
                 </p>
                 <div class="project-tags">
                   <span class="tag">Angular 20</span>
                   <span class="tag">TypeScript 5.9</span>
                   <span class="tag">RxJS</span>
+                  <span class="tag">WebSockets</span>
+                  <span class="tag">Chart.js</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image-wrapper">
+                <Image src={card2} alt="Condominium REST API" class="project-image" />
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Condominium REST API</h3>
+                <p class="project-desc">
+                  Robust and scalable REST API developed for the comprehensive management of residential condominiums. Centralizes information on residents, incidents, packages, finances, maintenance, and common areas, optimizing coexistence and administration.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Java 21</span>
+                  <span class="tag">Spring Boot 3</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">Spring Security</span>
+                  <span class="tag">JWT</span>
+                  <span class="tag">Spring AI</span>
                 </div>
               </div>
             </article>
@@ -458,10 +464,17 @@ import Header from "../components/Header.astro";
       transform: translateY(-5px);
     }
 
-    .project-image-placeholder {
+    .project-image-wrapper {
+      width: 100%;
       height: 220px;
-      background-color: var(--border-300);
+      overflow: hidden;
       border-bottom: 1px solid var(--border-300);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .project-info {
