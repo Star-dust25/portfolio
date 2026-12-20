@@ -1,0 +1,17 @@
+---
+import { getDictionary } from '../../i18n/ui';
+import type { Locale } from '../../types/portfolio';
+
+interface Props {
+  href: string;
+  lang: Locale;
+  class?: string;
+}
+
+const { href, lang, class: className } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<a href={href} class={className} target="_blank" rel="noopener noreferrer"
+  ><slot /><span class="sr-only"> ({t.common.opensInNewTab})</span></a
+>

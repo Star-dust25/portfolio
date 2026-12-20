@@ -1,0 +1,95 @@
+---
+import { projects } from '../../data/projects';
+import { getDictionary } from '../../i18n/ui';
+import type { Locale, ProjectCategory } from '../../types/portfolio';
+import ProjectCard from '../ui/ProjectCard.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const filters: Array<'all' | ProjectCategory> = ['all', 'backend-fullstack', 'data-ai'];
+---
+
+<section id="projects" class="section surface-alt" aria-labelledby="projects-title" data-projects>
+  <div class="container">
+    <SectionHeader id="projects-title" title={t.projects.title} />
+
+    <div class="filters" role="group" aria-label={t.projects.filterLabel}>
+      {
+        filters.map((filter) => (
+          <button
+            type="button"
+            class="btn btn-secondary filter"
+            data-filter={filter}
+            aria-pressed={filter === 'all' ? 'true' : 'false'}
+          >
+            {t.projects.filters[filter]}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="projects-grid">
+      {
+        projects.map((project) => (
+          <li class="projects-item" data-category={project.category}>
+            <ProjectCard project={project} lang={lang} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .filter[aria-pressed='true'] {
+    background-color: var(--text-highlight);
+    border-color: var(--text-highlight);
+    color: var(--bg-base);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .projects-item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .projects-item[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-projects]');
+
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('[data-category]');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        items.forEach((item) => {
+          item.hidden = filter !== 'all' && item.dataset.category !== filter;
+        });
+      });
+    });
+  }
+</script>

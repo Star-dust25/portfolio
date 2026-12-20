@@ -1,68 +1,81 @@
-# Diego Garcia | Software Developer Portfolio
+# STARDUST. | Portafolio de Diego Garcia
 
-Welcome to the repository of my personal portfolio! This site is designed to showcase my technical skills, featured projects, and professional background as a Full Stack Developer & Systems Engineering Student.
+Portafolio personal de **Diego Alexander Garcia Espinoza**, estudiante de Ingeniería de Sistemas e Informática (UTP Piura) y desarrollador Backend & Full Stack. Estética oscura, minimalista y monocromática, con soporte bilingüe: español en `/` e inglés en `/en/`.
 
-## Live Demo
+**Demo:** _por definir tras el despliegue en Vercel_ (URL configurada por defecto: https://stardust-portfolio.vercel.app)
 
+## Stack
 
-## Tech Stack
+- [Astro 7](https://astro.build/): generación 100 % estática.
+- TypeScript en modo `strict` (`astro/tsconfigs/strict`) y validación con `astro check`.
+- CSS Custom Properties y `<style>` con scope: sin frameworks CSS externos.
+- [`sharp`](https://sharp.pixelplumbing.com/) para la optimización de imágenes de Astro.
+- i18n nativo de Astro (`es` por defecto, `en` con prefijo `/en/`).
+- Zero-JS por defecto: solo dos scripts vanilla mínimos (menú móvil y filtro de proyectos con `aria-pressed`).
+- Tipografías: Oswald (títulos) e Inter (texto), cargadas desde Google Fonts.
+- SEO: metadatos localizados, `canonical`, `hreflang`, Open Graph, Twitter Cards, JSON-LD (`Person`), `robots.txt` y `sitemap.xml`.
 
-This project is built using modern web technologies focusing on performance, high accessibility (AAA), and a clean architecture.
-
-- **Framework**: [Astro](https://astro.build/) (Static Site Generation for extreme performance)
-- **Styling**: Vanilla CSS powered by custom CSS Variables (Grayscale Dark Mode Theme)
-- **Typography**: [Oswald](https://fonts.google.com/specimen/Oswald)
-- **Package Manager**: pnpm
-
-## Design Philosophy
-
-- **Minimalist & Professional**: A clean layout where every UI element serves a specific purpose.
-- **Accessible (AAA)**: High contrast ratios maintaining a strict Grayscale palette to ensure readability for everyone.
-- **Responsive**: Adapts fluidly across mobile, tablet, and desktop viewports.
-
-## Running Locally
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Star-dust25/portfolio.git
-   cd portfolio
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   pnpm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   pnpm run dev
-   ```
-
-4. Open your browser and navigate to `http://localhost:4321`.
-
-## Key Project Structure
+## Arquitectura
 
 ```text
-/
-├── public/
-│   └── favicon.svg              # Static assets
-├── src/
-│   ├── assets/
-│   │   └── icons/               # SVG technology icons
-│   ├── components/
-│   │   └── Header.astro         # Reusable UI components
-│   ├── layouts/
-│   │   └── BaseLayout.astro     # Main HTML shell, global CSS & Typography
-│   └── pages/
-│       └── index.astro          # Landing page (Hero, About, Stack, Projects)
-└── package.json
+public/            favicon, robots.txt y cv/ (PDFs descargables)
+src/
+  components/
+    sections/      Hero, About, Experience, Projects, Stack, Certifications, Contact, Footer
+    ui/            ProjectCard, SkillCard, SectionHeader, Badge, ExternalLink, CvLinks
+    Header.astro   navegación, selector ES/EN y menú móvil
+    HomePage.astro orquestador de secciones (recibe el idioma)
+  data/            datos tipados: perfil, proyectos, experiencia, stack, certificaciones, métricas, íconos
+  i18n/            diccionarios es.ts / en.ts y textos de interfaz (ui.ts)
+  layouts/         BaseLayout.astro: head, SEO, tokens de diseño y estilos globales
+  pages/           index.astro (ES), en/index.astro (EN) y sitemap.xml.ts
+  types/           interfaces estrictas en portfolio.ts
 ```
 
-## Let's Connect
+Reglas de contribución: [AGENTS.md](AGENTS.md).
 
-- **Email:** [stardust.axl25@gmail.com](mailto:stardust.axl25@gmail.com)
-- **LinkedIn:** [Diego Alexander Garcia Espinoza](https://www.linkedin.com/in/diego-alexander-garcia-espinoza/)
+## Proyectos destacados
 
----
+| Proyecto | Categoría | Tecnologías principales | Enlaces |
+| --- | --- | --- | --- |
+| PULSO — Alerta Temprana Climática | Datos & IA | Python, FastAPI, SvelteKit, Docker, Google Earth Engine | [Demo](https://pulso-self-tau.vercel.app/) · [GitHub](https://github.com/Star-dust25/pulso) |
+| BloodLink — Red Interinstitucional de Bancos de Sangre | Backend & Full Stack | Go (Gin), Angular 22, PostgreSQL, Docker | [Demo](https://bloodlink-one-rouge.vercel.app/) · [GitHub](https://github.com/Star-dust25/bloodlink) |
+| AypateCond. — Gestión Integral de Condominios | Backend & Full Stack | Java 21, Spring Boot, PostgreSQL, Angular 20 | [Backend](https://github.com/Star-dust25/condominio-backend-api) · [Frontend](https://github.com/Star-dust25/condominio-frontend-app) |
+| FluidLog — API Multi-Tenant para Distribuidoras | Backend & Full Stack | Java 21, Spring Boot 4, PostgreSQL 17, JWT, Docker | [GitHub](https://github.com/Star-dust25/fluidlog-api) |
+| Artesano — E-Commerce y Gestión Comercial | Backend & Full Stack | Java 21, Spring Boot, MySQL, React 19 | [GitHub](https://github.com/Star-dust25/bakery-api) |
+| Barrio — App Comunitaria Offline-First | Backend & Full Stack | React Native (Expo), TypeScript, SQLite, Supabase | Sin repositorio público por ahora |
 
-*Designed and developed by Diego Garcia.*
+> **Experiencia en ItacaHackTeam:** proyecto confidencial (Equipo ClauCode, Módulo de Iluminación). No se publican repositorio, capturas ni datos internos del cliente.
+
+## Desarrollo local
+
+Requiere Node.js `>= 22.12.0` y [pnpm](https://pnpm.io/).
+
+```bash
+pnpm install   # instalar dependencias
+pnpm dev       # servidor de desarrollo en http://localhost:4321
+pnpm check     # validación de tipos y de archivos Astro
+pnpm build     # build estático en dist/
+pnpm preview   # previsualizar el build
+```
+
+### CVs descargables
+
+Copia tus archivos PDF en `public/cv/` con estos nombres exactos:
+
+- `CV_Diego_Garcia_Tecnico.pdf`
+- `CV_Diego_Garcia_General.pdf`
+
+Mientras no existan, los botones de descarga devolverán un 404.
+
+## Despliegue en Vercel
+
+1. Importa el repositorio en [Vercel](https://vercel.com/new). Se detecta Astro automáticamente (build: `pnpm build`, salida: `dist`).
+2. Ajusta `site` en `astro.config.mjs` y la línea `Sitemap:` de `public/robots.txt` si cambia el dominio.
+3. URL final: _por definir_.
+
+## Contacto
+
+- Correo: [stardust.alx25@gmail.com](mailto:stardust.alx25@gmail.com)
+- LinkedIn: [Diego Alexander Garcia Espinoza](https://www.linkedin.com/in/diego-alexander-garcia-espinoza/)
+- GitHub: [Star-dust25](https://github.com/Star-dust25)

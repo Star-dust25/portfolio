@@ -1,0 +1,87 @@
+---
+import { certifications } from '../../data/certifications';
+import { getDictionary } from '../../i18n/ui';
+import type { Locale } from '../../types/portfolio';
+import ExternalLink from '../ui/ExternalLink.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section id="certifications" class="section surface-alt" aria-labelledby="certifications-title">
+  <div class="container">
+    <SectionHeader id="certifications-title" title={t.certifications.title} />
+    <ul class="cert-grid">
+      {
+        certifications.map((cert) => (
+          <li class="cert-card">
+            <p class="date">{cert.date[lang]}</p>
+            <h3>{cert.title[lang]}</h3>
+            <p class="issuer">{cert.issuer[lang]}</p>
+            {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
+            {cert.url && (
+              <ExternalLink href={cert.url} lang={lang} class="btn btn-secondary verify">
+                {t.certifications.verify}
+              </ExternalLink>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-5);
+    background-color: var(--surface-100);
+    border: var(--border-width) solid var(--border-300);
+  }
+
+  .date {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .issuer {
+    color: var(--text-normal);
+  }
+
+  .detail {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .cert-card :global(.verify) {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .detail + :global(.verify),
+  .issuer + :global(.verify) {
+    margin-top: var(--space-4);
+  }
+</style>

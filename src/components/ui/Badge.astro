@@ -1,0 +1,34 @@
+---
+interface Props {
+  variant?: 'solid' | 'outline';
+}
+
+const { variant = 'outline' } = Astro.props;
+---
+
+<span class:list={['badge', `badge-${variant}`]}><slot /></span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: var(--border-width) solid var(--border-400);
+    overflow-wrap: anywhere;
+  }
+
+  .badge-outline {
+    background-color: var(--surface-50);
+    color: var(--text-normal);
+  }
+
+  .badge-solid {
+    background-color: var(--text-highlight);
+    border-color: var(--text-highlight);
+    color: var(--bg-base);
+  }
+</style>

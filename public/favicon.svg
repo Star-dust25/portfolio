@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="STARDUST.">
+  <rect width="32" height="32" fill="#000000"/>
+  <path d="M21 9.5H13.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H10" fill="none" stroke="#FAFAFA" stroke-width="2.5"/>
+  <rect x="23" y="21" width="3" height="3" fill="#FAFAFA"/>
+</svg>

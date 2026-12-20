@@ -1,0 +1,57 @@
+import type { Dictionary } from '../types/portfolio';
+
+export const es: Dictionary = {
+  meta: {
+    title: 'Diego Garcia | Desarrollador Backend & Full Stack',
+    description:
+      'Portafolio de Diego Alexander Garcia Espinoza: proyectos backend y full stack, experiencia, stack tecnológico y certificaciones.',
+  },
+  common: {
+    opensInNewTab: 'se abre en una pestaña nueva',
+    cvTechnical: 'Descargar CV Técnico',
+    cvGeneral: 'Descargar CV General',
+    cvGroupLabel: 'Descarga de currículums',
+  },
+  hero: {
+    greeting: 'Hola, soy',
+    subtitle:
+      'Estudiante de Ingeniería de Sistemas e Informática (UTP Piura) | Desarrollador Backend & Full Stack',
+    description:
+      'Construyo APIs y aplicaciones web de punta a punta: bases de datos relacionales, lógica de negocio con Java/Spring Boot y Go, e interfaces con Angular y React.',
+    viewProjects: 'Ver proyectos',
+    getInTouch: 'Contactar',
+  },
+  about: {
+    title: 'Sobre mí',
+    paragraphs: [
+      'Estudio Ingeniería de Sistemas e Informática en la UTP Piura y me enfoco en el desarrollo backend y full stack: APIs REST con Java/Spring Boot y Go, bases de datos relacionales y aplicaciones web con Angular y React.',
+      'He llevado proyectos de punta a punta, desde hackathons de 48 horas hasta sistemas en producción, con especial atención a la seguridad, el rendimiento y las pruebas automatizadas.',
+    ],
+  },
+  experience: { title: 'Experiencia' },
+  projects: {
+    title: 'Proyectos',
+    filterLabel: 'Filtrar proyectos por categoría',
+    filters: {
+      all: 'Todos',
+      'backend-fullstack': 'Backend & Full Stack',
+      'data-ai': 'Datos & IA',
+    },
+    links: {
+      demo: 'Ver demo',
+      repo: 'GitHub',
+      backend: 'GitHub Backend',
+      frontend: 'GitHub Frontend',
+    },
+  },
+  stack: { title: 'Stack' },
+  certifications: { title: 'Logros y certificaciones', verify: 'Verificar certificado' },
+  contact: {
+    title: 'Conectemos',
+    text: '¿Tienes una oportunidad, un proyecto o quieres conversar sobre desarrollo backend? Mi bandeja está abierta.',
+    email: 'Enviar correo',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  footer: { credits: 'Diseñado y desarrollado por Diego Garcia' },
+};

@@ -1,0 +1,41 @@
+---
+import { getDictionary } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../types/portfolio';
+import Header from './Header.astro';
+import About from './sections/About.astro';
+import Certifications from './sections/Certifications.astro';
+import Contact from './sections/Contact.astro';
+import Experience from './sections/Experience.astro';
+import Footer from './sections/Footer.astro';
+import Hero from './sections/Hero.astro';
+import Projects from './sections/Projects.astro';
+import Stack from './sections/Stack.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description}>
+  <Header lang={lang} />
+  <main id="main" class="main-content">
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Experience lang={lang} />
+    <Projects lang={lang} />
+    <Stack lang={lang} />
+    <Certifications lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .main-content {
+    padding-top: var(--header-height);
+  }
+</style>

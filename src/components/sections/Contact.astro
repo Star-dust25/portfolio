@@ -1,0 +1,75 @@
+---
+import { profile } from '../../data/profile';
+import { getDictionary } from '../../i18n/ui';
+import type { Locale } from '../../types/portfolio';
+import CvLinks from '../ui/CvLinks.astro';
+import ExternalLink from '../ui/ExternalLink.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container contact">
+    <SectionHeader id="contact-title" title={t.contact.title} />
+    <p class="text">{t.contact.text}</p>
+    <p class="location">{profile.location[lang]}</p>
+    <div class="actions">
+      <a href={`mailto:${profile.email}`} class="btn btn-primary">{t.contact.email}</a>
+      <ExternalLink href={profile.linkedinUrl} lang={lang} class="btn btn-secondary">
+        {t.contact.linkedin}
+      </ExternalLink>
+      <ExternalLink href={profile.githubUrl} lang={lang} class="btn btn-secondary">
+        {t.contact.github}
+      </ExternalLink>
+    </div>
+    <CvLinks lang={lang} />
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+
+  .contact :global(.section-title) {
+    margin-bottom: 0;
+  }
+
+  .text {
+    font-size: 1.125rem;
+    color: var(--text-normal);
+  }
+
+  .location {
+    color: var(--text-muted);
+  }
+
+  .actions,
+  .contact :global(.cv-links) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 480px) {
+    .actions {
+      width: 100%;
+    }
+
+    .actions .btn,
+    .actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

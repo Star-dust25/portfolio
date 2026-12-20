@@ -1,0 +1,129 @@
+---
+import { getDictionary } from '../../i18n/ui';
+import type { Locale, Project } from '../../types/portfolio';
+import Badge from './Badge.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<article class="project-card" aria-labelledby={`project-${project.id}`}>
+  <div class="badges">
+    {project.badges[lang].map((label, index) => (
+      <Badge variant={index === 0 ? 'solid' : 'outline'}>{label}</Badge>
+    ))}
+  </div>
+
+  <div class="heading">
+    <h3 id={`project-${project.id}`}>{project.name}</h3>
+    <p class="subtitle">{project.subtitle[lang]}</p>
+  </div>
+
+  <p class="description">{project.description[lang]}</p>
+
+  <ul class="metrics">
+    {project.metrics[lang].map((metric) => <li>{metric}</li>)}
+  </ul>
+
+  <ul class="tags">
+    {project.tags.map((tag) => <li><Badge>{tag}</Badge></li>)}
+  </ul>
+
+  {
+    project.links.length > 0 && (
+      <ul class="links">
+        {project.links.map((link) => (
+          <li>
+            <ExternalLink href={link.url} lang={lang} class="btn btn-secondary">
+              {t.projects.links[link.kind]}
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .project-card {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background-color: var(--surface-100);
+    border: var(--border-width) solid var(--border-300);
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  .project-card:hover {
+    border-color: var(--border-400);
+    background-color: var(--surface-200);
+  }
+
+  .badges,
+  .tags,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .description {
+    color: var(--text-normal);
+  }
+
+  .metrics {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: disc;
+    color: var(--text-normal);
+    font-size: 0.9375rem;
+  }
+
+  .metrics li::marker {
+    color: var(--text-muted);
+  }
+
+  .links {
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+
+  .links li {
+    flex: 1 1 8rem;
+    display: flex;
+  }
+
+  .links :global(a) {
+    flex: 1;
+  }
+
+  .tags {
+    margin-bottom: var(--space-2);
+  }
+
+  /* Sin enlaces, los tags se anclan al fondo */
+  .tags:last-child {
+    margin-top: auto;
+  }
+</style>

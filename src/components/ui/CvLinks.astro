@@ -1,0 +1,31 @@
+---
+import { profile } from '../../data/profile';
+import { getDictionary } from '../../i18n/ui';
+import type { Locale } from '../../types/portfolio';
+
+interface Props {
+  lang: Locale;
+}
+
+const t = getDictionary(Astro.props.lang);
+---
+
+<div class="cv-links" role="group" aria-label={t.common.cvGroupLabel}>
+  <a href={profile.cvTechnicalUrl} class="btn btn-secondary" download>{t.common.cvTechnical}</a>
+  <a href={profile.cvGeneralUrl} class="btn btn-secondary" download>{t.common.cvGeneral}</a>
+</div>
+
+<style>
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 480px) {
+    .cv-links,
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
