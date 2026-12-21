@@ -21,14 +21,14 @@ export const en: Dictionary = {
     whatsappMessage: 'Hi Diego, I saw your portfolio and would like to get in touch.',
     profileCard: {
       availability: 'Available · Remote',
-      fields: { role: 'Role', university: 'University', merit: 'Merit', stack: 'Core stack' },
+      fields: { university: 'University', stack: 'Core stack' },
       values: {
         role: 'Backend & Full Stack',
         university: 'UTP Piura · 8th Cycle',
-        merit: 'Top Tenth',
         stack: 'Java · Spring Boot · Go · Angular',
       },
       links: 'Profiles',
+      avatarAlt: 'Profile avatar for Diego Garcia',
     },
   },
   about: {

@@ -130,9 +130,10 @@ export interface Dictionary {
     whatsappMessage: string;
     profileCard: {
       availability: string;
-      fields: Record<'role' | 'university' | 'merit' | 'stack', string>;
-      values: Record<'role' | 'university' | 'merit' | 'stack', string>;
+      fields: Record<'university' | 'stack', string>;
+      values: Record<'role' | 'university' | 'stack', string>;
       links: string;
+      avatarAlt: string;
     };
   };
   about: {

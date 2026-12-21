@@ -2,13 +2,13 @@ import type { StatMetric } from '../types/portfolio';
 
 export const metrics: StatMetric[] = [
   {
-    id: 'scholarship',
+    id: 'cybersecurity',
     scale: 90,
-    tag: { es: '01 / MÉRITO', en: '01 / MERIT' },
-    value: { es: 'Décimo Superior', en: 'Top Tenth' },
+    tag: { es: '01 / CIBERSEGURIDAD', en: '01 / CYBERSECURITY' },
+    value: { es: '4 Certif.', en: '4 Certs.' },
     label: {
-      es: 'Beca por Excelencia UTP, Ago. 2024 – Mar. 2026',
-      en: 'UTP Excellence Scholarship, Aug. 2024 – Mar. 2026',
+      es: 'Ruta Cisco Networking Academy / UTP · 2026',
+      en: 'Cisco Networking Academy / UTP path · 2026',
     },
   },
   {

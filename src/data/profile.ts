@@ -9,6 +9,8 @@ export const profile = {
   cvUrl: '/cv/CV_Diego_Garcia.pdf',
   cvFileName: 'CV_Diego_Garcia.pdf',
   badgeId: 'ID // STARDUST-25',
+  shortName: 'Diego Garcia',
+  handle: '@Star-dust25',
   year: 2026,
   siteName: 'STARDUST.',
   institution: 'Universidad Tecnológica del Perú (UTP)',
