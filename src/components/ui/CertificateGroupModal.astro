@@ -1,0 +1,210 @@
+---
+import type { CertificateDocument, Locale, Localized } from '../../types/portfolio';
+import { getDictionary } from '../../i18n/ui';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  dialogId: string;
+  title: Localized<string>;
+  issuer: Localized<string>;
+  period: Localized<string>;
+  documents: CertificateDocument[];
+  lang: Locale;
+}
+
+const { dialogId, title, issuer, period, documents, lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<dialog
+  class="certificate-dialog"
+  id={dialogId}
+  data-modal-dialog
+  aria-labelledby={`${dialogId}-title`}
+>
+  <article class="dialog-card">
+    <header class="dialog-header">
+      <div class="dialog-heading">
+        <p class="issuer">{issuer[lang]} <span aria-hidden="true">·</span> {period[lang]}</p>
+        <h2 id={`${dialogId}-title`}>{title[lang]}</h2>
+      </div>
+      <button
+        type="button"
+        class="close-button"
+        data-dialog-close
+        aria-label={t.certifications.closeDialog}
+      >×</button>
+    </header>
+
+    <ul class="document-list">
+      {documents.map((document) => (
+        <li class="document-row">
+          <div class="document-info">
+            <h3>{document.title[lang]}</h3>
+            <p class="document-meta">
+              <span>{document.date[lang]}</span>
+              {document.code && <span>{document.code}</span>}
+            </p>
+          </div>
+          <ExternalLink href={document.url} lang={lang} class="btn btn-secondary pdf-link">
+            {t.certifications.openPdf}
+          </ExternalLink>
+        </li>
+      ))}
+    </ul>
+  </article>
+</dialog>
+
+<style>
+  .certificate-dialog {
+    position: fixed;
+    inset: auto;
+    top: 50dvh;
+    left: calc(50% + var(--modal-center-offset-x, 0px));
+    width: min(48rem, calc(100% - var(--space-5) * 2));
+    max-width: none;
+    max-height: min(90dvh, 720px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: var(--text-normal);
+    color-scheme: dark;
+    background: transparent;
+    border: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .certificate-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .certificate-dialog::backdrop {
+    background: rgb(0 0 0 / 80%);
+    backdrop-filter: blur(5px);
+  }
+
+  .dialog-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--surface-100);
+    border: var(--border-width) solid var(--border-300);
+  }
+
+  .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .dialog-heading {
+    min-width: 0;
+  }
+
+  .issuer,
+  .document-meta {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  h2 {
+    margin-top: var(--space-1);
+    font-size: clamp(1.375rem, 3vw, 1.875rem);
+    text-transform: uppercase;
+  }
+
+  .close-button {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    color: var(--text-normal);
+    font: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    background: transparent;
+    border: var(--border-width) solid var(--border-400);
+    cursor: pointer;
+    transition: color var(--transition), background-color var(--transition);
+  }
+
+  .close-button:hover {
+    color: var(--text-highlight);
+    background: var(--surface-200);
+  }
+
+  .close-button:focus-visible {
+    outline: 2px solid var(--text-highlight);
+    outline-offset: 3px;
+  }
+
+  .document-list {
+    display: flex;
+    flex-direction: column;
+    border-top: var(--border-width) solid var(--border-300);
+  }
+
+  .document-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--border-300);
+  }
+
+  .document-info {
+    min-width: 0;
+  }
+
+  .document-info h3 {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .document-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-1);
+  }
+
+  .pdf-link {
+    flex: 0 0 auto;
+    min-height: var(--tap-target);
+    padding-inline: var(--space-3);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 520px) {
+    .certificate-dialog {
+      width: calc(100% - var(--space-4) * 2);
+    }
+
+    .dialog-card {
+      gap: var(--space-3);
+      padding: var(--space-4);
+    }
+
+    .document-row {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .pdf-link {
+      align-self: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .close-button {
+      transition: none;
+    }
+  }
+</style>

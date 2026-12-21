@@ -3,6 +3,7 @@ import { certifications } from '../../data/certifications';
 import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
 import ExternalLink from '../ui/ExternalLink.astro';
+import CertificateGroupModal from '../ui/CertificateGroupModal.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
+const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-${lang}` : id;
 ---
 
 <section id="certifications" class="section surface-alt certifications-section" aria-labelledby="certifications-title">
@@ -24,10 +26,31 @@ const t = getDictionary(lang);
             <h3>{cert.title[lang]}</h3>
             <p class="issuer">{cert.issuer[lang]}</p>
             {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
-            {cert.url && (
-              <ExternalLink href={cert.url} lang={lang} class="btn btn-secondary verify">
-                {t.certifications.verify}
+            {cert.action?.kind === 'url' && (
+              <ExternalLink href={cert.action.url} lang={lang} class="btn btn-secondary verify">
+                {cert.action.label[lang]}
               </ExternalLink>
+            )}
+            {(cert.action?.kind === 'dialog' || cert.action?.kind === 'documents') && (
+              <button
+                type="button"
+                class="btn btn-secondary verify"
+                data-dialog-trigger={dialogIdFor(cert.action.dialogId)}
+                aria-haspopup="dialog"
+                aria-controls={dialogIdFor(cert.action.dialogId)}
+              >
+                {cert.action.label[lang]}
+              </button>
+            )}
+            {cert.action?.kind === 'documents' && (
+              <CertificateGroupModal
+                dialogId={cert.action.dialogId}
+                title={cert.title}
+                issuer={cert.issuer}
+                period={cert.date}
+                documents={cert.action.documents}
+                lang={lang}
+              />
             )}
           </li>
         ))
@@ -56,7 +79,7 @@ const t = getDictionary(lang);
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
-    padding: var(--space-4);
+    padding: var(--space-3);
     background-color: var(--surface-100);
     border: var(--border-width) solid var(--border-300);
   }
@@ -86,10 +109,9 @@ const t = getDictionary(lang);
   .cert-card :global(.verify) {
     margin-top: auto;
     align-self: flex-start;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.8125rem;
   }
 
-  .detail + :global(.verify),
-  .issuer + :global(.verify) {
-    margin-top: var(--space-4);
-  }
 </style>

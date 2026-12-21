@@ -67,7 +67,9 @@ const dialogId = `project-preview-${project.id}`;
 <style>
   .project-preview-dialog {
     position: fixed;
-    inset: 0;
+    inset: auto;
+    top: 50dvh;
+    left: calc(50% + var(--modal-center-offset-x, 0px));
     width: min(72rem, calc(100% - var(--space-6) * 2));
     height: min(90dvh, 820px);
     max-width: none;
@@ -80,7 +82,7 @@ const dialogId = `project-preview-${project.id}`;
     background: transparent;
     border: 0;
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, -50%);
     transition: none;
   }
 

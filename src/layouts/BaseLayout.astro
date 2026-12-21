@@ -29,6 +29,7 @@ const personSchema = {
 	},
 	sameAs: [profile.githubUrl, profile.linkedinUrl],
 };
+const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -53,7 +54,7 @@ const personSchema = {
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+		<script type="application/ld+json" set:html={personSchemaJson} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,6 +76,10 @@ const personSchema = {
 		</script>
 		<script>
 			const root = document.documentElement;
+			const updateModalCenterOffset = (): void => {
+				const gutter = Math.max(0, window.innerWidth - root.clientWidth);
+				root.style.setProperty('--modal-center-offset-x', `${gutter / 2}px`);
+			};
 			const syncModalState = (): void => {
 				root.classList.toggle('modal-open', document.querySelector('dialog[open]') !== null);
 			};
@@ -95,6 +100,7 @@ const personSchema = {
 				if (trigger) {
 					const dialog = document.getElementById(trigger.dataset.dialogTrigger ?? '');
 					if (dialog instanceof HTMLDialogElement && !dialog.open) {
+						updateModalCenterOffset();
 						dialog.querySelector<HTMLImageElement>('[data-dialog-image]')?.setAttribute('loading', 'eager');
 						dialog.showModal();
 						root.classList.add('modal-open');
@@ -128,6 +134,10 @@ const personSchema = {
 					syncModalState();
 				}
 			});
+
+			window.addEventListener('resize', () => {
+				if (document.querySelector('dialog[open]')) updateModalCenterOffset();
+			});
 		</script>
 	</body>
 </html>
@@ -158,7 +168,6 @@ const personSchema = {
 		--space-6: 2rem;
 		--space-7: 3rem;
 		--space-8: 4rem;
-		--space-9: 6rem;
 
 		/* Bordes y radios */
 		--border-width: 1px;
@@ -338,11 +347,6 @@ const personSchema = {
 	.btn-secondary:hover {
 		border-color: var(--text-highlight);
 		background-color: var(--surface-50);
-	}
-
-	.btn-large {
-		padding: var(--space-4) var(--space-8);
-		font-size: 1.0625rem;
 	}
 
 	@media (max-width: 768px) {

@@ -26,10 +26,6 @@ export const ui = {
   openMenu: { es: 'Abrir menú', en: 'Open menu' },
   closeMenu: { es: 'Cerrar menú', en: 'Close menu' },
   homeLabel: { es: 'STARDUST. - Inicio', en: 'STARDUST. - Home' },
-  defaultDescription: {
-    es: 'Portafolio de Diego Garcia, desarrollador Full Stack e ingeniero de sistemas.',
-    en: 'Portfolio of Diego Garcia, Full Stack developer and systems engineer.',
-  },
 } satisfies Record<string, Localized<string>>;
 
 export const localeNames: Record<Locale, string> = { es: 'ES', en: 'EN' };

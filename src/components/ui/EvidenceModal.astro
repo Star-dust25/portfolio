@@ -51,7 +51,9 @@ const dialogId = `datathon-evidence-${lang}`;
 <style>
   .evidence-dialog {
     position: fixed;
-    inset: 0;
+    inset: auto;
+    top: 50dvh;
+    left: calc(50% + var(--modal-center-offset-x, 0px));
     width: min(42rem, calc(100% - var(--space-5) * 2));
     max-width: none;
     max-height: min(90dvh, 720px);
@@ -63,7 +65,7 @@ const dialogId = `datathon-evidence-${lang}`;
     background: transparent;
     border: 0;
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, -50%);
     transition: none;
   }
 

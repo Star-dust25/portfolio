@@ -73,7 +73,11 @@ export const es: Dictionary = {
     },
   },
   stack: { title: 'Stack' },
-  certifications: { title: 'Logros y certificaciones', verify: 'Verificar certificado' },
+  certifications: {
+    title: 'Logros y certificaciones',
+    closeDialog: 'Cerrar certificados',
+    openPdf: 'Abrir PDF',
+  },
   contact: {
     title: 'Conectemos',
     text: '¿Tienes una oportunidad, un proyecto o quieres conversar sobre desarrollo backend? Mi bandeja está abierta.',

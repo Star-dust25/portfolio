@@ -3,7 +3,6 @@ import type { Localized } from '../types/portfolio';
 export const profile = {
   name: 'Diego Alexander Garcia Espinoza',
   email: 'stardust.alx25@gmail.com',
-  phone: '+51 970 790 102',
   whatsappUrl: 'https://wa.me/51970790102',
   linkedinUrl: 'https://www.linkedin.com/in/diego-alexander-garcia-espinoza/',
   githubUrl: 'https://github.com/Star-dust25',

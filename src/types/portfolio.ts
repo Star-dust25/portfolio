@@ -87,8 +87,25 @@ export interface Certification {
   issuer: Localized<string>;
   date: Localized<string>;
   detail?: Localized<string>;
-  url?: string;
+  action?: CertificationAction;
 }
+
+export interface CertificateDocument {
+  title: Localized<string>;
+  date: Localized<string>;
+  code?: string;
+  url: string;
+}
+
+export type CertificationAction =
+  | { kind: 'dialog'; dialogId: string; label: Localized<string> }
+  | { kind: 'url'; url: string; label: Localized<string> }
+  | {
+      kind: 'documents';
+      dialogId: string;
+      label: Localized<string>;
+      documents: CertificateDocument[];
+    };
 
 export interface StatMetric {
   id: string;
@@ -146,7 +163,11 @@ export interface Dictionary {
     links: Record<ProjectLinkKind, string>;
   };
   stack: { title: string };
-  certifications: { title: string; verify: string };
+  certifications: {
+    title: string;
+    closeDialog: string;
+    openPdf: string;
+  };
   contact: {
     title: string;
     text: string;
