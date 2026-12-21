@@ -8,9 +8,7 @@ export const es: Dictionary = {
   },
   common: {
     opensInNewTab: 'se abre en una pestaña nueva',
-    cvTechnical: 'Descargar CV Técnico',
-    cvGeneral: 'Descargar CV General',
-    cvGroupLabel: 'Descarga de currículums',
+    cv: 'Currículum Vitae',
   },
   hero: {
     greeting: 'Hola, soy',
@@ -20,22 +18,52 @@ export const es: Dictionary = {
       'Construyo APIs y aplicaciones web de punta a punta: bases de datos relacionales, lógica de negocio con Java/Spring Boot y Go, e interfaces con Angular y React.',
     viewProjects: 'Ver proyectos',
     getInTouch: 'Contactar',
+    whatsappMessage: 'Hola Diego, vi tu portafolio y me gustaría conversar contigo.',
+    profileCard: {
+      availability: 'Disponible · Remoto',
+      fields: { role: 'Rol', university: 'Universidad', merit: 'Mérito', stack: 'Stack core' },
+      values: {
+        role: 'Backend & Full Stack',
+        university: 'UTP Piura · 8vo Ciclo',
+        merit: 'Décimo Superior',
+        stack: 'Java · Spring Boot · Go · Angular',
+      },
+      links: 'Perfiles',
+    },
   },
   about: {
     title: 'Sobre mí',
+    lead: 'Estudio Ingeniería de Sistemas e Informática en la UTP Piura y me enfoco en el desarrollo backend y full stack: APIs REST con Java/Spring Boot y Go, bases de datos relacionales y aplicaciones web con Angular y React.',
     paragraphs: [
-      'Estudio Ingeniería de Sistemas e Informática en la UTP Piura y me enfoco en el desarrollo backend y full stack: APIs REST con Java/Spring Boot y Go, bases de datos relacionales y aplicaciones web con Angular y React.',
       'He llevado proyectos de punta a punta, desde hackathons de 48 horas hasta sistemas en producción, con especial atención a la seguridad, el rendimiento y las pruebas automatizadas.',
     ],
+    pillars: [
+      '01 · APIs & Bases de Datos',
+      '02 · Seguridad & Concurrencia',
+      '03 · Entrega End-to-End',
+    ],
+    evidence: {
+      openLabel: 'Ver evidencia',
+      closeLabel: 'Cerrar reconocimiento',
+      badge: '2DO PUESTO · MINAM 2026',
+      title: 'Datathon Ambiental Universitaria 2026',
+      description: 'Reconocimiento impulsado por el Ministerio del Ambiente (MINAM), el Gobierno Regional de Piura (GORE Piura), el Colegio de Ingenieros del Perú — Consejo Departamental Piura (CIP Piura) y el Proyecto Bosque Seco, por el Proyecto PULSO.',
+      imageAlt: 'Constancia del segundo puesto del equipo UTP Piura en la Datathon Ambiental 2026.',
+      cta: 'Ver convocatoria en SINIA · MINAM',
+      url: 'https://sinia.minam.gob.pe/portal/datathon-ambiental-2026/',
+    },
   },
-  experience: { title: 'Experiencia' },
+  experience: {
+    title: 'Experiencia',
+    dates: 'Periodo',
+    location: 'Ubicación',
+    institutions: 'Instituciones',
+  },
   projects: {
     title: 'Proyectos',
-    filterLabel: 'Filtrar proyectos por categoría',
-    filters: {
-      all: 'Todos',
-      'backend-fullstack': 'Backend & Full Stack',
-      'data-ai': 'Datos & IA',
+    preview: {
+      openLabel: 'Ver captura de {name}',
+      closeLabel: 'Cerrar captura del proyecto',
     },
     links: {
       demo: 'Ver demo',

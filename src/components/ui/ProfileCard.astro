@@ -1,0 +1,128 @@
+---
+import { profile } from '../../data/profile';
+import { getDictionary } from '../../i18n/ui';
+import type { Locale } from '../../types/portfolio';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const card = t.hero.profileCard;
+---
+
+<aside class="profile-card" aria-label={card.links}>
+  <header class="card-head">
+    <span class="badge-id">{profile.badgeId}</span>
+    <span class="availability"><span class="status-dot" aria-hidden="true"></span>{card.availability}</span>
+  </header>
+  <dl class="details">
+    {(['role', 'university', 'merit', 'stack'] as const).map((field) => (
+      <div class="detail-row">
+        <dt>{card.fields[field]}</dt>
+        <dd>{card.values[field]}</dd>
+      </div>
+    ))}
+  </dl>
+  <footer class="card-links">
+    <ExternalLink href={profile.githubUrl} lang={lang}>GitHub</ExternalLink>
+    <span aria-hidden="true">/</span>
+    <ExternalLink href={profile.linkedinUrl} lang={lang}>LinkedIn</ExternalLink>
+  </footer>
+</aside>
+
+<style>
+  .profile-card {
+    min-width: 0;
+    padding: var(--space-5);
+    background: linear-gradient(145deg, var(--surface-100), var(--surface-50));
+    border: var(--border-width) solid var(--border-300);
+    border-top: 2px solid var(--border-400);
+    box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 28%);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--border-300);
+  }
+
+  .badge-id {
+    color: var(--text-highlight);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-normal);
+    box-shadow: 0 0 0 3px rgb(212 212 212 / 10%);
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 0.65fr) minmax(0, 1.35fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--border-300);
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  dd {
+    color: var(--text-normal);
+    font-size: 0.875rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .card-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .card-links a {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-highlight);
+  }
+
+  @media (max-width: 480px) {
+    .profile-card {
+      padding: var(--space-4);
+    }
+  }
+</style>

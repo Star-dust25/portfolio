@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<section id="stack" class="section" aria-labelledby="stack-title">
+<section id="stack" class="section stack-section" aria-labelledby="stack-title">
   <div class="container">
     <SectionHeader id="stack-title" title={t.stack.title} />
     <div class="categories">
@@ -32,22 +32,30 @@ const t = getDictionary(lang);
 </section>
 
 <style>
+  .stack-section {
+    padding-block: var(--space-6);
+  }
+
+  .stack-section :global(.section-title) {
+    margin-bottom: var(--space-5);
+  }
+
   .categories {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-4);
   }
 
   h3 {
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
     padding-bottom: var(--space-2);
     border-bottom: var(--border-width) solid var(--border-300);
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
 
   .skill-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 108px), 1fr));
+    gap: var(--space-3);
   }
 </style>

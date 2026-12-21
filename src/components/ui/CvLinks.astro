@@ -10,9 +10,8 @@ interface Props {
 const t = getDictionary(Astro.props.lang);
 ---
 
-<div class="cv-links" role="group" aria-label={t.common.cvGroupLabel}>
-  <a href={profile.cvTechnicalUrl} class="btn btn-secondary" download>{t.common.cvTechnical}</a>
-  <a href={profile.cvGeneralUrl} class="btn btn-secondary" download>{t.common.cvGeneral}</a>
+<div class="cv-links" role="group" aria-label={t.common.cv}>
+  <a href={profile.cvUrl} class="btn btn-secondary" download={profile.cvFileName}>{t.common.cv}</a>
 </div>
 
 <style>

@@ -34,13 +34,13 @@ const initials = skill.name
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-3);
-    padding: var(--space-5) var(--space-3);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
     background-color: var(--surface-100);
     border: var(--border-width) solid var(--border-300);
     color: var(--text-normal);
     text-align: center;
-    transition: all var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
   }
 
   .skill-card:hover {
@@ -51,8 +51,8 @@ const initials = skill.name
 
   img,
   .skill-glyph {
-    width: 3rem;
-    height: 3rem;
+    width: 2.5rem;
+    height: 2.5rem;
     object-fit: contain;
   }
 
@@ -61,13 +61,13 @@ const initials = skill.name
     place-items: center;
     border: var(--border-width) solid var(--border-400);
     font-family: var(--font-display);
-    font-size: 1.125rem;
+    font-size: 1rem;
     letter-spacing: 1px;
     color: var(--text-highlight);
   }
 
   .skill-name {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     overflow-wrap: anywhere;
   }

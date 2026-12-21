@@ -19,6 +19,9 @@ const t = getDictionary(Astro.props.lang);
 
 <style>
   .footer {
+    display: flex;
+    align-items: center;
+    min-height: var(--footer-height);
     padding: var(--space-6) 0;
     border-top: var(--border-width) solid var(--border-300);
     font-size: 0.875rem;

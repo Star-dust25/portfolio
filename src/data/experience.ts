@@ -8,7 +8,26 @@ export const experience: ExperienceItem[] = [
       en: 'Volunteer Software Developer',
     },
     organization: 'ItacaHackTeam',
-    affiliation: 'Ítaca Hub Empresarial & Google Developer Group Piura',
+    institutions: [
+      {
+        name: 'Ítaca Hub Empresarial',
+        logo: '/itaca/itaca-hub.png',
+        url: 'https://www.hackteam.itaca.com.pe/',
+        alt: { es: 'Logo de Ítaca Hub Empresarial', en: 'Ítaca Hub Empresarial logo' },
+      },
+      {
+        name: 'Google Developer Group Piura',
+        logo: '/itaca/gdg-piura.png',
+        url: 'https://gdg.community.dev/gdg-piura/',
+        alt: { es: 'Logo de Google Developer Group Piura', en: 'Google Developer Group Piura logo' },
+      },
+      {
+        name: 'Club Arte & Cultura',
+        logo: '/itaca/club-arte-cultura.png',
+        url: 'https://www.facebook.com/Clubdearteycultura/?locale=es_LA',
+        alt: { es: 'Logo del Club Arte & Cultura', en: 'Club Arte & Cultura logo' },
+      },
+    ],
     team: {
       es: 'Equipo ClauCode · Módulo de Iluminación, Reto «Sube las voces»',
       en: 'ClauCode Team · Lighting Module, “Sube las voces” Challenge',

@@ -1,3 +1,9 @@
+import artesanoImage from '../assets/projects/bakery.png';
+import aypatecondImage from '../assets/projects/aypatecond.png';
+import barrioImage from '../assets/projects/barrio.png';
+import bloodlinkImage from '../assets/projects/bloodlink.png';
+import fluidlogImage from '../assets/projects/fluidlog.png';
+import pulsoImage from '../assets/projects/pulso.png';
 import type { Project } from '../types/portfolio';
 
 const gh = 'https://github.com/Star-dust25';
@@ -6,12 +12,16 @@ export const projects: Project[] = [
   {
     id: 'pulso',
     name: 'PULSO',
+    image: pulsoImage,
+    imageAlt: {
+      es: 'Panel de PULSO con el monitor de alerta climática, el precursor oceánico y la confirmación territorial.',
+      en: 'PULSO dashboard showing the climate alert monitor, oceanic precursor and territorial confirmation.',
+    },
     subtitle: { es: 'Alerta Temprana Climática', en: 'Climate Early Warning' },
     badges: {
       es: ['2do Puesto MINAM 2026', 'En producción'],
       en: ['2nd Place MINAM 2026', 'In production'],
     },
-    category: 'data-ai',
     description: {
       es: 'Sistema de alerta temprana climática basado en imágenes satelitales Landsat de 8 provincias de Piura, con alertas automáticas por correo.',
       en: 'Climate early-warning system based on Landsat satellite imagery of 8 provinces of Piura, with automatic email alerts.',
@@ -41,12 +51,16 @@ export const projects: Project[] = [
   {
     id: 'bloodlink',
     name: 'BloodLink',
+    image: bloodlinkImage,
+    imageAlt: {
+      es: 'Página principal de BloodLink, red regional de bancos de sangre de Piura.',
+      en: 'BloodLink homepage for Piura’s regional blood bank network.',
+    },
     subtitle: {
       es: 'Red Interinstitucional de Bancos de Sangre',
       en: 'Inter-institutional Blood Bank Network',
     },
     badges: { es: ['Salud', 'En producción'], en: ['Health', 'In production'] },
-    category: 'backend-fullstack',
     description: {
       es: 'Red que conecta bancos de sangre de distintas instituciones mediante servicios SOAP/REST, con reportes y control de inventario.',
       en: 'Network connecting blood banks from different institutions through SOAP/REST services, with reporting and inventory control.',
@@ -69,19 +83,23 @@ export const projects: Project[] = [
     },
     tags: ['Go (Gin)', 'Angular 22', 'PostgreSQL', 'Docker', 'SOAP/REST'],
     links: [
-      { kind: 'demo', url: 'https://bloodlink-one-rouge.vercel.app/' },
+      { kind: 'demo', url: 'https://bloodlink-pe.vercel.app/' },
       { kind: 'repo', url: `${gh}/bloodlink` },
     ],
   },
   {
     id: 'aypatecond',
     name: 'AypateCond.',
+    image: aypatecondImage,
+    imageAlt: {
+      es: 'Pantalla de inicio de sesión de AypateCond. junto a la fotografía de un edificio residencial.',
+      en: 'AypateCond. sign-in screen beside a photograph of a residential building.',
+    },
     subtitle: {
       es: 'Gestión Integral de Condominios',
       en: 'Comprehensive Condominium Management',
     },
     badges: { es: ['Full Stack'], en: ['Full Stack'] },
-    category: 'backend-fullstack',
     description: {
       es: 'Sistema multi-condominio con dashboard ejecutivo, comunicación en tiempo real y asistente con IA.',
       en: 'Multi-condominium system with an executive dashboard, real-time communication and an AI assistant.',
@@ -117,12 +135,16 @@ export const projects: Project[] = [
   {
     id: 'fluidlog',
     name: 'FluidLog',
+    image: fluidlogImage,
+    imageAlt: {
+      es: 'Pantalla de inicio de sesión de FluidLog con formulario de usuario y contraseña sobre fondo violeta.',
+      en: 'FluidLog sign-in screen with username and password fields on a violet background.',
+    },
     subtitle: {
       es: 'API Multi-Tenant para Distribuidoras',
       en: 'Multi-Tenant API for Distributors',
     },
     badges: { es: ['Backend'], en: ['Backend'] },
-    category: 'backend-fullstack',
     description: {
       es: 'API REST multiempresa para distribuidoras, con control de inventario retornable y canjes multimarca.',
       en: 'Multi-company REST API for distributors, with returnable inventory control and multi-brand exchanges.',
@@ -147,12 +169,16 @@ export const projects: Project[] = [
   {
     id: 'artesano',
     name: 'Artesano',
+    image: artesanoImage,
+    imageAlt: {
+      es: 'Tienda Artesano con su catálogo visual de tortas y postres.',
+      en: 'Artesano storefront showing its visual catalog of cakes and desserts.',
+    },
     subtitle: {
       es: 'E-Commerce y Gestión Comercial',
       en: 'E-Commerce & Business Management',
     },
     badges: { es: ['Full Stack'], en: ['Full Stack'] },
-    category: 'backend-fullstack',
     description: {
       es: 'Plataforma de e-commerce y gestión comercial con checkout atómico y cálculo de tarifa de delivery.',
       en: 'E-commerce and business management platform with atomic checkout and delivery fee calculation.',
@@ -179,6 +205,11 @@ export const projects: Project[] = [
   {
     id: 'barrio',
     name: 'Barrio',
+    image: barrioImage,
+    imageAlt: {
+      es: 'Pantalla de inicio de la aplicación comunitaria Barrio con servicios y ayudas vecinales.',
+      en: 'Barrio community app home screen with neighborhood services and requests.',
+    },
     subtitle: {
       es: 'App Comunitaria Offline-First',
       en: 'Offline-First Community App',
@@ -187,7 +218,6 @@ export const projects: Project[] = [
       es: ['VIII Hackathon UTP – El Comercio 2026'],
       en: ['VIII UTP – El Comercio Hackathon 2026'],
     },
-    category: 'backend-fullstack',
     description: {
       es: 'MVP de 48 horas de una aplicación comunitaria que funciona sin conexión.',
       en: '48-hour MVP of a community app that works offline.',
@@ -207,6 +237,6 @@ export const projects: Project[] = [
       ],
     },
     tags: ['React Native (Expo)', 'TypeScript', 'SQLite', 'Express', 'Supabase', 'Leaflet'],
-    links: [],
+    links: [{ kind: 'repo', url: 'https://github.com/Projects-XD/barrio-front' }],
   },
 ];

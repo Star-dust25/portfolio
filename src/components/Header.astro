@@ -11,9 +11,9 @@ const { lang } = Astro.props;
 const homeUrl = getRelativeLocaleUrl(lang, '');
 ---
 
-<header class="header" data-header>
+<header class="header" data-header data-home-path={homeUrl}>
   <div class="container header-container">
-    <a href={homeUrl} class="logo" aria-label={ui.homeLabel[lang]}>
+    <a href={homeUrl} class="logo" aria-label={ui.homeLabel[lang]} data-home-link>
       Stardust<span class="dot" aria-hidden="true">.</span>
     </a>
 
@@ -37,7 +37,11 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
         <ul class="nav-list">
           {navItems.map((item) => (
             <li>
-              <a href={`${homeUrl}#${item.id}`} class="nav-link">{item.label[lang]}</a>
+              <a
+                href={`${homeUrl}#${item.id}`}
+                class="nav-link"
+                data-home-link={item.id === 'hero' ? 'true' : undefined}
+              >{item.label[lang]}</a>
             </li>
           ))}
         </ul>
@@ -49,6 +53,7 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
             <a
               href={getRelativeLocaleUrl(locale, '')}
               class="lang-link"
+              data-language-switch
               lang={locale}
               hreflang={locale}
               aria-label={localeLabels[locale]}
@@ -67,7 +72,7 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
     top: 0;
     left: 0;
     width: 100%;
-    min-height: var(--header-height);
+    height: var(--header-height);
     display: flex;
     align-items: center;
     background-color: rgba(0, 0, 0, 0.85);
@@ -258,6 +263,28 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
 
     toggle.addEventListener('click', () => {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    header.querySelectorAll<HTMLAnchorElement>('[data-home-link]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const homePath = new URL(header.dataset.homePath ?? '/', window.location.origin).pathname;
+        if (window.location.pathname !== homePath) return;
+
+        event.preventDefault();
+        window.history.replaceState(null, '', window.location.pathname);
+        const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth';
+        window.scrollTo({ top: 0, behavior });
+        setOpen(false);
+      });
+    });
+
+    panel.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach((link) => {
+      link.addEventListener('click', () => {
+        sessionStorage.setItem('stardust-scroll-y', String(window.scrollY));
+      });
     });
 
     panel.addEventListener('click', (event) => {

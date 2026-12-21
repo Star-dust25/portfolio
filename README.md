@@ -2,7 +2,7 @@
 
 Portafolio personal de **Diego Alexander Garcia Espinoza**, estudiante de Ingeniería de Sistemas e Informática (UTP Piura) y desarrollador Backend & Full Stack. Estética oscura, minimalista y monocromática, con soporte bilingüe: español en `/` e inglés en `/en/`.
 
-**Demo:** _por definir tras el despliegue en Vercel_ (URL configurada por defecto: https://stardust-portfolio.vercel.app)
+**Demo:** https://stardust25.vercel.app
 
 ## Stack
 
@@ -11,7 +11,7 @@ Portafolio personal de **Diego Alexander Garcia Espinoza**, estudiante de Ingeni
 - CSS Custom Properties y `<style>` con scope: sin frameworks CSS externos.
 - [`sharp`](https://sharp.pixelplumbing.com/) para la optimización de imágenes de Astro.
 - i18n nativo de Astro (`es` por defecto, `en` con prefijo `/en/`).
-- Zero-JS por defecto: solo dos scripts vanilla mínimos (menú móvil y filtro de proyectos con `aria-pressed`).
+- Zero-JS por defecto: scripts vanilla mínimos para menú móvil, filtro de proyectos con `aria-pressed` y revelado accesible de métricas.
 - Tipografías: Oswald (títulos) e Inter (texto), cargadas desde Google Fonts.
 - SEO: metadatos localizados, `canonical`, `hreflang`, Open Graph, Twitter Cards, JSON-LD (`Person`), `robots.txt` y `sitemap.xml`.
 
@@ -39,7 +39,7 @@ Reglas de contribución: [AGENTS.md](AGENTS.md).
 | Proyecto | Categoría | Tecnologías principales | Enlaces |
 | --- | --- | --- | --- |
 | PULSO — Alerta Temprana Climática | Datos & IA | Python, FastAPI, SvelteKit, Docker, Google Earth Engine | [Demo](https://pulso-self-tau.vercel.app/) · [GitHub](https://github.com/Star-dust25/pulso) |
-| BloodLink — Red Interinstitucional de Bancos de Sangre | Backend & Full Stack | Go (Gin), Angular 22, PostgreSQL, Docker | [Demo](https://bloodlink-one-rouge.vercel.app/) · [GitHub](https://github.com/Star-dust25/bloodlink) |
+| BloodLink — Red Interinstitucional de Bancos de Sangre | Backend & Full Stack | Go (Gin), Angular 22, PostgreSQL, Docker | [Demo](https://bloodlink-pe.vercel.app/) · [GitHub](https://github.com/Star-dust25/bloodlink) |
 | AypateCond. — Gestión Integral de Condominios | Backend & Full Stack | Java 21, Spring Boot, PostgreSQL, Angular 20 | [Backend](https://github.com/Star-dust25/condominio-backend-api) · [Frontend](https://github.com/Star-dust25/condominio-frontend-app) |
 | FluidLog — API Multi-Tenant para Distribuidoras | Backend & Full Stack | Java 21, Spring Boot 4, PostgreSQL 17, JWT, Docker | [GitHub](https://github.com/Star-dust25/fluidlog-api) |
 | Artesano — E-Commerce y Gestión Comercial | Backend & Full Stack | Java 21, Spring Boot, MySQL, React 19 | [GitHub](https://github.com/Star-dust25/bakery-api) |
@@ -59,20 +59,17 @@ pnpm build     # build estático en dist/
 pnpm preview   # previsualizar el build
 ```
 
-### CVs descargables
+### Currículum Vitae
 
-Copia tus archivos PDF en `public/cv/` con estos nombres exactos:
+Copia tu currículum en `public/cv/CV_Diego_Garcia.pdf`.
 
-- `CV_Diego_Garcia_Tecnico.pdf`
-- `CV_Diego_Garcia_General.pdf`
-
-Mientras no existan, los botones de descarga devolverán un 404.
+Los logos de la experiencia viven en `public/itaca/`.
 
 ## Despliegue en Vercel
 
 1. Importa el repositorio en [Vercel](https://vercel.com/new). Se detecta Astro automáticamente (build: `pnpm build`, salida: `dist`).
 2. Ajusta `site` en `astro.config.mjs` y la línea `Sitemap:` de `public/robots.txt` si cambia el dominio.
-3. URL final: _por definir_.
+3. URL de producción: https://stardust25.vercel.app
 
 ## Contacto
 

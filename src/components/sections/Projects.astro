@@ -1,8 +1,9 @@
 ---
 import { projects } from '../../data/projects';
 import { getDictionary } from '../../i18n/ui';
-import type { Locale, ProjectCategory } from '../../types/portfolio';
+import type { Locale, ProjectWithImage } from '../../types/portfolio';
 import ProjectCard from '../ui/ProjectCard.astro';
+import ProjectPreviewModal from '../ui/ProjectPreviewModal.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 
 interface Props {
@@ -11,33 +12,24 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
-const filters: Array<'all' | ProjectCategory> = ['all', 'backend-fullstack', 'data-ai'];
 ---
 
-<section id="projects" class="section surface-alt" aria-labelledby="projects-title" data-projects>
+<section id="projects" class="section surface-alt projects-section" aria-labelledby="projects-title">
   <div class="container">
     <SectionHeader id="projects-title" title={t.projects.title} />
 
-    <div class="filters" role="group" aria-label={t.projects.filterLabel}>
-      {
-        filters.map((filter) => (
-          <button
-            type="button"
-            class="btn btn-secondary filter"
-            data-filter={filter}
-            aria-pressed={filter === 'all' ? 'true' : 'false'}
-          >
-            {t.projects.filters[filter]}
-          </button>
-        ))
-      }
-    </div>
-
     <ul class="projects-grid">
       {
-        projects.map((project) => (
-          <li class="projects-item" data-category={project.category}>
-            <ProjectCard project={project} lang={lang} />
+        projects.map((project, index) => (
+          <li class="projects-item">
+            <ProjectCard project={project} lang={lang} index={String(index + 1).padStart(2, '0')} />
+            {project.image && (
+              <ProjectPreviewModal
+                project={project as ProjectWithImage}
+                lang={lang}
+                index={String(index + 1).padStart(2, '0')}
+              />
+            )}
           </li>
         ))
       }
@@ -46,23 +38,14 @@ const filters: Array<'all' | ProjectCategory> = ['all', 'backend-fullstack', 'da
 </section>
 
 <style>
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
-  }
-
-  .filter[aria-pressed='true'] {
-    background-color: var(--text-highlight);
-    border-color: var(--text-highlight);
-    color: var(--bg-base);
+  .projects-section {
+    padding-block: var(--space-5);
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 
   .projects-item {
@@ -70,26 +53,15 @@ const filters: Array<'all' | ProjectCategory> = ['all', 'backend-fullstack', 'da
     min-width: 0;
   }
 
-  .projects-item[hidden] {
-    display: none;
+  @media (min-width: 680px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-projects]');
-
-  if (root) {
-    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const items = root.querySelectorAll<HTMLElement>('[data-category]');
-
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-        items.forEach((item) => {
-          item.hidden = filter !== 'all' && item.dataset.category !== filter;
-        });
-      });
-    });
-  }
-</script>

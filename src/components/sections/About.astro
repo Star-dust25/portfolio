@@ -2,6 +2,7 @@
 import { metrics } from '../../data/metrics';
 import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
+import EvidenceModal from '../ui/EvidenceModal.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 
 interface Props {
@@ -17,23 +18,73 @@ const t = getDictionary(lang);
     <SectionHeader id="about-title" title={t.about.title} />
     <div class="about-grid">
       <div class="about-text">
+        <p class="lead">{t.about.lead}</p>
         {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <ul class="pillars" aria-label={t.about.title}>
+          {t.about.pillars.map((pillar) => <li>{pillar}</li>)}
+        </ul>
       </div>
       <ul class="about-stats">
         {
           metrics.map((metric) => (
-            <li class="stat-card">
+            <li class="stat-card" data-stat-card style={`--scale: ${metric.scale}%`}>
+              <div class="stat-header">
+                <span class="stat-tag">{metric.tag[lang]}</span>
+                {metric.id === 'datathon' && (
+                  <button
+                    id={`open-datathon-evidence-${lang}`}
+                    class="evidence-trigger"
+                    type="button"
+                    data-dialog-trigger={`datathon-evidence-${lang}`}
+                    aria-label={t.about.evidence.openLabel}
+                    aria-haspopup="dialog"
+                    aria-controls={`datathon-evidence-${lang}`}
+                  >
+                    {t.about.evidence.openLabel}
+                  </button>
+                )}
+              </div>
               <span class="stat-value">{metric.value[lang]}</span>
+              <span class="stat-divider" aria-hidden="true"></span>
               <span class="stat-label">{metric.label[lang]}</span>
+              <span class="scale-track" aria-hidden="true"><span class="scale-bar"></span></span>
             </li>
           ))
         }
       </ul>
     </div>
+    <EvidenceModal lang={lang} />
   </div>
 </section>
 
 <style>
+  #about {
+    padding-block: var(--space-6);
+  }
+
+  #about :global(.section-title) {
+    margin-bottom: var(--space-5);
+  }
+
+  @media (min-width: 1024px) {
+    #about {
+      display: flex;
+      align-items: center;
+      min-height: calc(100dvh - var(--header-height));
+      padding-block: var(--space-6);
+    }
+
+    #about > .container {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    #about {
+      min-height: auto;
+    }
+  }
+
   .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -49,19 +100,124 @@ const t = getDictionary(lang);
     color: var(--text-normal);
   }
 
+  .lead {
+    color: var(--text-highlight);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-2);
+    border-block: var(--border-width) solid var(--border-300);
+  }
+
+  .pillars li {
+    padding: var(--space-3) var(--space-3);
+    color: var(--text-normal);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .pillars li + li {
+    border-left: var(--border-width) solid var(--border-300);
+  }
+
   .about-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: var(--space-4);
+    gap: var(--space-3);
+    perspective: 900px;
   }
 
   .stat-card {
+    --reveal-order: 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--space-5);
+    min-height: 11rem;
+    padding: var(--space-4);
+    overflow: hidden;
+    position: relative;
     background-color: var(--surface-100);
     border: var(--border-width) solid var(--border-300);
+    border-top: 2px solid var(--border-400);
+    transform-origin: 50% 100%;
+  }
+
+  .stat-card::before {
+    content: '//';
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    color: var(--text-highlight);
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    letter-spacing: -0.1em;
+    opacity: 0.72;
+  }
+
+  .evidence-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: var(--space-1) var(--space-2);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--surface-50);
+    border: var(--border-width) solid var(--border-300);
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition),
+      background-color var(--transition);
+  }
+
+  .evidence-trigger:hover,
+  .evidence-trigger:focus-visible {
+    color: var(--text-highlight);
+    background-color: var(--surface-200);
+    border-color: var(--border-400);
+  }
+
+  .stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 2rem;
+  }
+
+  .stat-card:nth-child(2) { --reveal-order: 1; }
+  .stat-card:nth-child(3) { --reveal-order: 2; }
+  .stat-card:nth-child(4) { --reveal-order: 3; }
+
+  .stat-card[data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stat-card[data-reveal='visible'] {
+    opacity: 1;
+    animation: stat-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--reveal-order) * 100ms);
+  }
+
+  .stat-tag {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .stat-divider {
+    width: 100%;
+    height: var(--border-width);
+    background: var(--border-300);
   }
 
   .stat-value {
@@ -78,10 +234,91 @@ const t = getDictionary(lang);
     color: var(--text-muted);
   }
 
+  .scale-track {
+    width: 100%;
+    height: 2px;
+    margin-top: auto;
+    background: var(--surface-200);
+  }
+
+  .scale-bar {
+    display: block;
+    width: var(--scale);
+    height: 100%;
+    background: var(--text-highlight);
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .stat-card[data-reveal='pending'] .scale-bar {
+    transform: scaleX(1);
+  }
+
+  .stat-card[data-reveal='visible'] .scale-bar {
+    animation: scale-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--reveal-order) * 100ms);
+  }
+
+  @keyframes stat-enter {
+    from { opacity: 0.6; transform: translateY(0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-enter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat-card[data-reveal='pending'],
+    .stat-card[data-reveal='visible'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+
+    .stat-card[data-reveal='pending'] .scale-bar,
+    .stat-card[data-reveal='visible'] .scale-bar {
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+  }
+
   @media (max-width: 768px) {
     .about-grid {
       grid-template-columns: 1fr;
       gap: var(--space-6);
     }
+
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .pillars li + li {
+      border-left: 0;
+      border-top: var(--border-width) solid var(--border-300);
+    }
   }
 </style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('[data-stat-card]');
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-reveal', 'visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach((card) => {
+      card.setAttribute('data-reveal', 'pending');
+      observer.observe(card);
+    });
+  }
+</script>

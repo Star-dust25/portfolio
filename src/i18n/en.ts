@@ -8,9 +8,7 @@ export const en: Dictionary = {
   },
   common: {
     opensInNewTab: 'opens in a new tab',
-    cvTechnical: 'Download Technical CV',
-    cvGeneral: 'Download General CV',
-    cvGroupLabel: 'Résumé downloads',
+    cv: 'Curriculum Vitae',
   },
   hero: {
     greeting: "Hi, I'm",
@@ -20,22 +18,52 @@ export const en: Dictionary = {
       'I build APIs and web applications end to end: relational databases, business logic with Java/Spring Boot and Go, and interfaces with Angular and React.',
     viewProjects: 'View projects',
     getInTouch: 'Get in touch',
+    whatsappMessage: 'Hi Diego, I saw your portfolio and would like to get in touch.',
+    profileCard: {
+      availability: 'Available · Remote',
+      fields: { role: 'Role', university: 'University', merit: 'Merit', stack: 'Core stack' },
+      values: {
+        role: 'Backend & Full Stack',
+        university: 'UTP Piura · 8th Cycle',
+        merit: 'Top Tenth',
+        stack: 'Java · Spring Boot · Go · Angular',
+      },
+      links: 'Profiles',
+    },
   },
   about: {
     title: 'About me',
+    lead: 'I study Systems & Informatics Engineering at UTP Piura and focus on backend and full stack development: REST APIs with Java/Spring Boot and Go, relational databases, and web applications with Angular and React.',
     paragraphs: [
-      'I study Systems & Informatics Engineering at UTP Piura and focus on backend and full stack development: REST APIs with Java/Spring Boot and Go, relational databases and web applications with Angular and React.',
       'I have taken projects end to end, from 48-hour hackathons to production systems, with particular attention to security, performance and automated testing.',
     ],
+    pillars: [
+      '01 · APIs & Databases',
+      '02 · Security & Concurrency',
+      '03 · End-to-End Delivery',
+    ],
+    evidence: {
+      openLabel: 'View award',
+      closeLabel: 'Close award details',
+      badge: '2ND PLACE · MINAM 2026',
+      title: '2026 University Environmental Datathon',
+      description: 'Recognition promoted by the Ministry of Environment (MINAM), the Piura Regional Government (GORE Piura), the Piura Departmental Council of the College of Engineers of Peru (CIP Piura), and the Dry Forest Project, for Project PULSO.',
+      imageAlt: 'Certificate recognizing the UTP Piura team’s second place in the 2026 Environmental Datathon.',
+      cta: 'View the call on SINIA · MINAM',
+      url: 'https://sinia.minam.gob.pe/portal/datathon-ambiental-2026/',
+    },
   },
-  experience: { title: 'Experience' },
+  experience: {
+    title: 'Experience',
+    dates: 'Period',
+    location: 'Location',
+    institutions: 'Institutions',
+  },
   projects: {
     title: 'Projects',
-    filterLabel: 'Filter projects by category',
-    filters: {
-      all: 'All',
-      'backend-fullstack': 'Backend & Full Stack',
-      'data-ai': 'Data & AI',
+    preview: {
+      openLabel: 'View {name} screenshot',
+      closeLabel: 'Close project screenshot',
     },
     links: {
       demo: 'View demo',

@@ -65,6 +65,70 @@ const personSchema = {
 	<body>
 		<a href="#main" class="skip-link">{ui.skipToContent[lang]}</a>
 		<slot />
+		<script is:inline>
+			const savedScrollY = sessionStorage.getItem('stardust-scroll-y');
+			if (savedScrollY !== null) {
+				const scrollY = Number(savedScrollY);
+				sessionStorage.removeItem('stardust-scroll-y');
+				if (Number.isFinite(scrollY)) window.scrollTo({ top: scrollY, behavior: 'instant' });
+			}
+		</script>
+		<script>
+			const root = document.documentElement;
+			const syncModalState = (): void => {
+				root.classList.toggle('modal-open', document.querySelector('dialog[open]') !== null);
+			};
+
+			document.querySelectorAll<HTMLDialogElement>('dialog[data-modal-dialog]').forEach((dialog) => {
+				dialog.addEventListener('close', syncModalState);
+				dialog.addEventListener('cancel', (event) => {
+					event.preventDefault();
+					dialog.close();
+					syncModalState();
+				});
+			});
+
+			document.addEventListener('click', (event) => {
+				if (!(event.target instanceof Element)) return;
+
+				const trigger = event.target.closest<HTMLButtonElement>('[data-dialog-trigger]');
+				if (trigger) {
+					const dialog = document.getElementById(trigger.dataset.dialogTrigger ?? '');
+					if (dialog instanceof HTMLDialogElement && !dialog.open) {
+						dialog.querySelector<HTMLImageElement>('[data-dialog-image]')?.setAttribute('loading', 'eager');
+						dialog.showModal();
+						root.classList.add('modal-open');
+					}
+					return;
+				}
+
+				const closeButton = event.target.closest<HTMLButtonElement>('[data-dialog-close]');
+				if (closeButton) {
+					const dialog = closeButton.closest('dialog');
+					if (dialog instanceof HTMLDialogElement && dialog.open) {
+						dialog.close();
+						syncModalState();
+					}
+					return;
+				}
+
+				if (event.target instanceof HTMLDialogElement && event.target.open) {
+					event.target.close();
+					syncModalState();
+				}
+			});
+
+			document.addEventListener('keydown', (event) => {
+				if (event.key !== 'Escape') return;
+				const openDialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
+				const topDialog = openDialogs.item(openDialogs.length - 1);
+				if (topDialog) {
+					event.preventDefault();
+					topDialog.close();
+					syncModalState();
+				}
+			});
+		</script>
 	</body>
 </html>
 
@@ -106,6 +170,7 @@ const personSchema = {
 
 		/* Layout */
 		--header-height: 5rem;
+		--footer-height: calc(var(--space-6) * 2 + 1.4rem + var(--border-width));
 		--tap-target: 44px;
 		--measure: 65ch;
 		--transition: 0.3s ease;
@@ -122,7 +187,12 @@ const personSchema = {
 		background-color: var(--bg-base);
 		color: var(--text-normal);
 		scroll-behavior: smooth;
-		scroll-padding-top: var(--header-height);
+		scrollbar-gutter: stable;
+	}
+
+	html:has(dialog[open]),
+	html.modal-open {
+		overflow: hidden;
 	}
 
 	body {
@@ -133,6 +203,11 @@ const personSchema = {
 		overflow-x: hidden;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+	}
+
+	html:has(dialog[open]) body,
+	html.modal-open body {
+		overflow: hidden;
 	}
 
 	h1, h2, h3, h4, h5, h6 {
@@ -206,12 +281,16 @@ const personSchema = {
 	}
 
 	.section {
-		padding: var(--space-9) 0;
+		padding-block: clamp(3rem, 5.5vh, 4.25rem);
+	}
+
+	.section[id] {
+		scroll-margin-top: var(--header-height);
 	}
 
 	.section-title {
 		font-size: 2.5rem;
-		margin-bottom: var(--space-7);
+		margin-bottom: var(--space-6);
 		text-transform: uppercase;
 		letter-spacing: 1px;
 	}
@@ -272,7 +351,7 @@ const personSchema = {
 		}
 
 		.section {
-			padding: var(--space-8) 0;
+			padding-block: clamp(3rem, 5.5vh, 4.25rem);
 		}
 
 		.section-title {

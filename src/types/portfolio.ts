@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export type Locale = 'es' | 'en';
 
 /** Valor traducible por idioma. */
@@ -7,20 +9,25 @@ export type IconName =
   | 'angular'
   | 'astro'
   | 'docker'
+  | 'electron'
+  | 'fastapi'
   | 'git'
   | 'github'
+  | 'githubActions'
   | 'golang'
   | 'java'
   | 'linux'
+  | 'mysql'
   | 'nodejs'
   | 'postgresql'
+  | 'powerbi'
   | 'python'
   | 'react'
   | 'springboot'
+  | 'svelte'
   | 'tailwindcss'
   | 'typescript';
 
-export type ProjectCategory = 'backend-fullstack' | 'data-ai';
 export type ProjectLinkKind = 'demo' | 'repo' | 'backend' | 'frontend';
 
 export interface ProjectLink {
@@ -33,18 +40,28 @@ export interface Project {
   name: string;
   subtitle: Localized<string>;
   badges: Localized<string[]>;
-  category: ProjectCategory;
   description: Localized<string>;
+  image?: ImageMetadata;
+  imageAlt?: Localized<string>;
   metrics: Localized<string[]>;
   tags: string[];
   links: ProjectLink[];
+}
+
+export type ProjectWithImage = Project & { image: ImageMetadata };
+
+export interface Institution {
+  name: string;
+  logo: string;
+  url: string;
+  alt: Localized<string>;
 }
 
 export interface ExperienceItem {
   id: string;
   role: Localized<string>;
   organization: string;
-  affiliation: string;
+  institutions: Institution[];
   team: Localized<string>;
   location: Localized<string>;
   period: Localized<string>;
@@ -75,17 +92,17 @@ export interface Certification {
 
 export interface StatMetric {
   id: string;
+  tag: Localized<string>;
   value: Localized<string>;
   label: Localized<string>;
+  scale: number;
 }
 
 export interface Dictionary {
   meta: { title: string; description: string };
   common: {
     opensInNewTab: string;
-    cvTechnical: string;
-    cvGeneral: string;
-    cvGroupLabel: string;
+    cv: string;
   };
   hero: {
     greeting: string;
@@ -93,13 +110,39 @@ export interface Dictionary {
     description: string;
     viewProjects: string;
     getInTouch: string;
+    whatsappMessage: string;
+    profileCard: {
+      availability: string;
+      fields: Record<'role' | 'university' | 'merit' | 'stack', string>;
+      values: Record<'role' | 'university' | 'merit' | 'stack', string>;
+      links: string;
+    };
   };
-  about: { title: string; paragraphs: string[] };
-  experience: { title: string };
+  about: {
+    title: string;
+    lead: string;
+    paragraphs: string[];
+    pillars: string[];
+    evidence: {
+      openLabel: string;
+      closeLabel: string;
+      badge: string;
+      title: string;
+      description: string;
+      imageAlt: string;
+      cta: string;
+      url: string;
+    };
+  };
+  experience: {
+    title: string;
+    dates: string;
+    location: string;
+    institutions: string;
+  };
   projects: {
     title: string;
-    filterLabel: string;
-    filters: Record<'all' | ProjectCategory, string>;
+    preview: { openLabel: string; closeLabel: string };
     links: Record<ProjectLinkKind, string>;
   };
   stack: { title: string };
