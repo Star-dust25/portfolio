@@ -62,7 +62,7 @@ const previewDialogId = `project-preview-${project.id}`;
 
     {project.links.length > 0 && (
       <footer class="project-footer">
-        <ul class="links">
+        <ul class:list={['links', { 'links--single': project.links.length === 1 }]}>
           {project.links.map((link) => (
             <li>
               <ExternalLink href={link.url} lang={lang} class="btn btn-secondary">
@@ -246,6 +246,47 @@ const previewDialogId = `project-preview-${project.id}`;
   @media (max-width: 480px) {
     .links li {
       flex-basis: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .project-card {
+      padding: 1.125rem;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .metrics {
+      font-size: 0.8125rem;
+    }
+
+    .preview-trigger {
+      width: var(--tap-target);
+      height: var(--tap-target);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+
+    .links--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .links li {
+      min-width: 0;
+    }
+
+    .links :global(a) {
+      min-height: var(--tap-target);
+      white-space: normal;
+      line-height: 1.2;
+      text-align: center;
     }
   }
 </style>

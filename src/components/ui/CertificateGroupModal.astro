@@ -181,14 +181,14 @@ const t = getDictionary(lang);
     font-size: 0.75rem;
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
     .certificate-dialog {
-      width: calc(100% - var(--space-4) * 2);
+      width: calc(100vw - 1.5rem);
     }
 
     .dialog-card {
       gap: var(--space-3);
-      padding: var(--space-4);
+      padding: 1rem;
     }
 
     .document-row {
@@ -199,6 +199,7 @@ const t = getDictionary(lang);
 
     .pdf-link {
       align-self: flex-start;
+      min-height: var(--tap-target);
     }
   }
 

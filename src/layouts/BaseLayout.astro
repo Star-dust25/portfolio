@@ -350,12 +350,17 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	}
 
 	@media (max-width: 768px) {
+		:root {
+			--header-height: 64px;
+			--footer-height: calc(var(--space-4) * 2 + 1.4rem + var(--border-width));
+		}
+
 		.container {
-			padding: 0 var(--space-5);
+			padding-inline: var(--space-4);
 		}
 
 		.section {
-			padding-block: clamp(3rem, 5.5vh, 4.25rem);
+			padding-block: 2.75rem;
 		}
 
 		.section-title {

@@ -201,8 +201,9 @@ const t = getDictionary(lang);
   }
 
   .logo-plate img {
-    width: 100%;
-    height: 100%;
+    width: auto;
+    max-width: min(100%, 190px);
+    max-height: 100%;
     object-fit: contain;
   }
 
@@ -233,19 +234,48 @@ const t = getDictionary(lang);
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 640px) {
     .experience-card {
-      padding: var(--space-4);
+      padding: 1.25rem;
+    }
+
+    .highlights {
+      gap: var(--space-1);
+      padding-left: var(--space-4);
+    }
+
+    .highlights li {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .tags {
+      gap: var(--space-1);
+    }
+
+    .tags :global(.badge) {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.6875rem;
     }
 
     .logos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
     }
 
-    .logos li:last-child .logo-plate {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: calc(50% - var(--space-2));
+    .logo-plate {
+      width: 100%;
+      height: 3.25rem;
+      padding: 0.5rem 1.25rem;
+      background-color: #fafafa;
+      border-radius: 8px;
+    }
+
+    .logo-plate img {
+      width: auto;
+      max-width: min(100%, 190px);
+      max-height: 100%;
+      object-fit: contain;
     }
   }
 </style>

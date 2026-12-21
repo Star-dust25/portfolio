@@ -78,4 +78,45 @@ const t = getDictionary(lang);
       width: 100%;
     }
   }
+
+  @media (max-width: 640px) {
+    .contact-section {
+      min-height: auto;
+      padding-block: 3.5rem;
+    }
+
+    .contact {
+      gap: var(--space-4);
+    }
+
+    .text {
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .actions :global(a) {
+      width: 100%;
+      min-width: 0;
+      padding-inline: var(--space-2);
+      font-size: 0.8125rem;
+    }
+
+    .actions :global(a:first-child) {
+      grid-column: 1 / -1;
+    }
+
+    .contact :global(.cv-links) {
+      width: 100%;
+    }
+
+    .contact :global(.cv-links .btn) {
+      width: 100%;
+    }
+  }
 </style>

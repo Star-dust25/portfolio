@@ -199,14 +199,14 @@ const dialogId = `project-preview-${project.id}`;
     width: 100%;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .project-preview-dialog {
-      width: calc(100% - var(--space-4) * 2);
+      width: calc(100vw - 1.5rem);
     }
 
     .dialog-card {
       gap: var(--space-3);
-      padding: var(--space-4);
+      padding: 1rem;
     }
 
     .image-frame,

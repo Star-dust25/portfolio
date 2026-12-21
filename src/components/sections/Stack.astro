@@ -58,4 +58,20 @@ const t = getDictionary(lang);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 108px), 1fr));
     gap: var(--space-3);
   }
+
+  @media (max-width: 640px) {
+    .categories {
+      gap: var(--space-4);
+    }
+
+    h3 {
+      margin-bottom: var(--space-2);
+      font-size: 1.125rem;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+  }
 </style>

@@ -177,16 +177,16 @@ const dialogId = `datathon-evidence-${lang}`;
     min-height: var(--tap-target);
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .evidence-dialog {
-      width: calc(100% - var(--space-4) * 2);
+      width: calc(100vw - 1.5rem);
       max-height: 90dvh;
       overflow: auto;
     }
 
     .dialog-card {
       gap: var(--space-3);
-      padding: var(--space-4);
+      padding: 1rem;
     }
 
     .evidence-figure,

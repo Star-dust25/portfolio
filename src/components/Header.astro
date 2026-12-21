@@ -17,20 +17,37 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
       Stardust<span class="dot" aria-hidden="true">.</span>
     </a>
 
-    <button
-      type="button"
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="site-nav"
-      aria-label={ui.openMenu[lang]}
-      data-label-open={ui.openMenu[lang]}
-      data-label-close={ui.closeMenu[lang]}
-      data-menu-toggle
-    >
-      <span class="menu-bar" aria-hidden="true"></span>
-      <span class="menu-bar" aria-hidden="true"></span>
-      <span class="menu-bar" aria-hidden="true"></span>
-    </button>
+    <div class="mobile-controls">
+      <ul class="lang-switch lang-switch-mobile" aria-label={ui.languageLabel[lang]}>
+        {locales.map((locale) => (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(locale, '')}
+              class="lang-link"
+              data-language-switch
+              lang={locale}
+              hreflang={locale}
+              aria-label={localeLabels[locale]}
+              aria-current={locale === lang ? 'true' : undefined}
+            >{localeNames[locale]}</a>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label={ui.openMenu[lang]}
+        data-label-open={ui.openMenu[lang]}
+        data-label-close={ui.closeMenu[lang]}
+        data-menu-toggle
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+    </div>
 
     <div class="nav-panel" id="site-nav" data-nav-panel>
       <nav aria-label={ui.mainNavLabel[lang]}>
@@ -180,6 +197,11 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
     cursor: pointer;
   }
 
+  .mobile-controls,
+  .lang-switch-mobile {
+    display: none;
+  }
+
   .menu-bar {
     display: block;
     width: 20px;
@@ -201,8 +223,51 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
   }
 
   @media (max-width: 768px) {
+    .header-container {
+      padding-inline: var(--space-4);
+    }
+
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .lang-switch-mobile {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .lang-switch-mobile li {
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-switch-mobile li + li::before {
+      content: '|';
+      color: var(--text-muted);
+      font-size: 0.6875rem;
+    }
+
+    .lang-switch-mobile .lang-link {
+      min-width: var(--tap-target);
+      min-height: var(--tap-target);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
     .menu-toggle {
       display: flex;
+      width: var(--tap-target);
+      height: var(--tap-target);
+      padding: 0;
+      border: 0;
+    }
+
+    .menu-toggle:focus-visible {
+      outline: 2px solid var(--text-highlight);
+      outline-offset: 2px;
     }
 
     .nav-panel {
@@ -214,7 +279,7 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
       flex-direction: column;
       align-items: stretch;
       gap: var(--space-4);
-      padding: var(--space-4) var(--space-5) var(--space-5);
+      padding: var(--space-4);
       background-color: var(--bg-base);
       border-bottom: var(--border-width) solid var(--border-300);
       z-index: var(--z-menu);
@@ -222,6 +287,10 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
 
     .nav-panel[data-open='true'] {
       display: flex;
+    }
+
+    .nav-panel > .lang-switch {
+      display: none;
     }
 
     .nav-list {
@@ -239,10 +308,6 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
       display: none;
     }
 
-    .lang-switch {
-      border-top: var(--border-width) solid var(--border-300);
-      padding-top: var(--space-3);
-    }
   }
 </style>
 
@@ -281,9 +346,10 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
       });
     });
 
-    panel.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach((link) => {
+    header.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach((link) => {
       link.addEventListener('click', () => {
         sessionStorage.setItem('stardust-scroll-y', String(window.scrollY));
+        setOpen(false);
       });
     });
 

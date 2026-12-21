@@ -114,4 +114,19 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     font-size: 0.8125rem;
   }
 
+  @media (max-width: 640px) {
+    .cert-grid {
+      gap: 0.875rem;
+    }
+
+    .cert-card {
+      padding: 1.125rem;
+    }
+
+    .cert-card :global(.verify) {
+      width: 100%;
+      min-height: var(--tap-target);
+    }
+  }
+
 </style>
