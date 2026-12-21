@@ -1,5 +1,7 @@
 import type { Localized } from '../types/portfolio';
 
+const orcidId = '0009-0001-7497-7178';
+
 export const profile = {
   name: 'Diego Alexander Garcia Espinoza',
   email: 'stardust.alx25@gmail.com',
@@ -7,6 +9,8 @@ export const profile = {
   whatsappNumber: '+51 970 790 102',
   linkedinUrl: 'https://www.linkedin.com/in/diego-alexander-garcia-espinoza/',
   githubUrl: 'https://github.com/Star-dust25',
+  orcidId,
+  orcidUrl: `https://orcid.org/${orcidId}`,
   cvUrl: '/cv/CV_Diego_Garcia.pdf',
   cvFileName: 'CV_Diego_Garcia.pdf',
   badgeId: 'STARDUST-25',

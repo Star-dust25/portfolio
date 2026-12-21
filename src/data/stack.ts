@@ -1,13 +1,22 @@
-import type { SkillCategory } from '../types/portfolio';
+import type { Skill, SkillCategory } from '../types/portfolio';
+
+const profileSkills = {
+  java: { name: 'Java', icon: 'java' },
+  springboot: { name: 'Spring Boot', icon: 'springboot' },
+  golang: { name: 'Go', icon: 'golang' },
+  angular: { name: 'Angular', icon: 'angular' },
+} satisfies Record<string, Required<Skill>>;
+
+export const profileStack = [profileSkills.java, profileSkills.springboot, profileSkills.golang, profileSkills.angular];
 
 export const stack: SkillCategory[] = [
   {
     id: 'core',
     label: { es: 'Stack principal', en: 'Core stack' },
     skills: [
-      { name: 'Java', icon: 'java' },
-      { name: 'Spring Boot', icon: 'springboot' },
-      { name: 'Angular', icon: 'angular' },
+      profileSkills.java,
+      profileSkills.springboot,
+      profileSkills.angular,
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'MySQL', icon: 'mysql' },
@@ -19,7 +28,7 @@ export const stack: SkillCategory[] = [
     skills: [
       { name: 'Python', icon: 'python' },
       { name: 'FastAPI', icon: 'fastapi' },
-      { name: 'Go', icon: 'golang' },
+      profileSkills.golang,
       { name: 'React', icon: 'react' },
       { name: 'SvelteKit', icon: 'svelte' },
       { name: 'Astro', icon: 'astro' },

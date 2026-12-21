@@ -154,9 +154,28 @@ export interface Dictionary {
     profileCard: {
       location: string;
       fields: Record<'university' | 'stack', string>;
-      values: Record<'university' | 'stack', string>;
+      values: Record<'university', string>;
       links: string;
       avatarAlt: string;
+      flip: string;
+      flipLabel: string;
+      back: {
+        title: string;
+        return: string;
+        returnLabel: string;
+        availability: string;
+        availabilityValue: string;
+        language: string;
+        languageValue: string;
+        orcid: string;
+        email: string;
+        copy: string;
+        copied: string;
+        copyAnnouncement: string;
+        copyManual: string;
+        copyFailed: string;
+        contact: string;
+      };
     };
   };
   about: {

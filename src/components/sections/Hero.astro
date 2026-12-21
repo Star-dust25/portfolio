@@ -21,7 +21,7 @@ const t = getDictionary(lang);
     <p class="description">{t.hero.description}</p>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-primary">
-        <UiIcon name="hero-projects" size={16} />
+        <UiIcon name="hero-projects" size={18} />
         <span>{t.hero.viewProjects}</span>
       </a>
       <a
@@ -31,10 +31,10 @@ const t = getDictionary(lang);
         rel="noopener noreferrer"
         aria-label={t.hero.whatsappLabel.replace('{number}', profile.whatsappNumber)}
       >
-        <UiIcon name="hero-whatsapp" size={16} />
+        <UiIcon name="hero-whatsapp" size={18} />
         <span>{t.hero.phone}</span>
       </a>
-      <CvLinks lang={lang} showIcon />
+      <CvLinks lang={lang} showIcon iconSize={18} />
     </div>
   </div>
   <ProfileCard lang={lang} />
@@ -42,9 +42,10 @@ const t = getDictionary(lang);
 
 <style>
   .hero {
+    max-width: 1220px;
     min-height: calc(100svh - var(--header-height));
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr);
     align-items: center;
     gap: clamp(var(--space-5), 4vw, var(--space-8));
     padding-top: var(--space-5);
@@ -61,7 +62,7 @@ const t = getDictionary(lang);
   }
 
   .title {
-    font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.3vw, 4.5rem);
     line-height: 1;
     text-transform: uppercase;
     letter-spacing: -1px;
@@ -70,13 +71,13 @@ const t = getDictionary(lang);
 
   .subtitle {
     font-family: var(--font-display);
-    font-size: clamp(1.0625rem, 2vw, 1.375rem);
+    font-size: clamp(1.125rem, 2.2vw, 1.5625rem);
     font-weight: 300;
     color: var(--text-muted);
   }
 
   .description {
-    font-size: 1rem;
+    font-size: clamp(1rem, 1.35vw, 1.125rem);
     color: var(--text-normal);
   }
 
@@ -92,6 +93,9 @@ const t = getDictionary(lang);
   }
 
   .hero-actions :global(.btn) {
+    padding: calc(var(--space-3) + 2px) calc(var(--space-6) + var(--space-1));
+    font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+    gap: var(--space-2);
     white-space: nowrap;
   }
 
@@ -140,15 +144,7 @@ const t = getDictionary(lang);
     .hero {
       padding-top: var(--space-3);
       padding-bottom: var(--space-3);
-      gap: var(--space-4);
-    }
-
-    .title {
-      font-size: clamp(2.5rem, 4.8vw, 4rem);
-    }
-
-    .description {
-      font-size: 0.9375rem;
+      gap: var(--space-5);
     }
   }
 

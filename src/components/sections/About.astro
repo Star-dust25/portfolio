@@ -36,10 +36,10 @@ const t = getDictionary(lang);
       </div>
       <ul class="about-stats">
         {
-          metrics.map((metric) => (
+          metrics.map((metric, index) => (
             <li class="stat-card" data-stat-card style={`--scale: ${metric.scale}%`}>
               <div class="stat-header">
-                <span class="stat-tag">{metric.tag[lang]}</span>
+                <span class="stat-tag"><span class="stat-index" aria-hidden="true">// {String(index + 1).padStart(2, '0')} / </span>{metric.tag[lang]}</span>
                 <span class="stat-icon">
                   <UiIcon name={metric.icon} size={22} />
                 </span>
@@ -178,10 +178,8 @@ const t = getDictionary(lang);
     transform-origin: 50% 100%;
   }
 
-  .stat-tag::before {
-    content: '// ' / '';
-    color: var(--text-highlight);
-    opacity: 0.72;
+  .stat-index {
+    color: var(--accent);
     white-space: pre;
   }
 
@@ -209,7 +207,7 @@ const t = getDictionary(lang);
   .evidence-trigger:focus-visible {
     color: var(--text-highlight);
     background-color: var(--surface-200);
-    border-color: var(--border-400);
+    border-color: var(--accent-border);
   }
 
   .stat-header {
@@ -287,7 +285,7 @@ const t = getDictionary(lang);
     display: block;
     width: var(--scale);
     height: 100%;
-    background: var(--text-highlight);
+    background: var(--accent);
     transform: scaleX(1);
     transform-origin: left center;
   }

@@ -155,6 +155,11 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--text-muted: #a3a3a3; /* 8.9:1 sobre #000, 7.6:1 sobre #171717 */
 		--text-normal: #d4d4d4; /* 13:1 sobre #000, 11:1 sobre #171717 */
 		--text-highlight: #fafafa;
+		--accent: #3b82f6;
+		--accent-text: #60a5fa;
+		--accent-soft: rgb(59 130 246 / 14%);
+		--accent-border: rgb(96 165 250 / 45%);
+		--accent-glow: rgb(59 130 246 / 18%);
 
 		/* Tipografía */
 		--font-display: 'Oswald', 'Arial Narrow', sans-serif;
@@ -183,7 +188,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 
 		/* Layout */
 		--header-top: var(--space-4);
-		--header-bar-height: 4rem;
+		--header-bar-height: 4.375rem;
 		--header-height: calc(var(--header-top) + var(--header-bar-height) + var(--space-2));
 		--footer-height: calc(var(--space-6) * 2 + 1.4rem + var(--border-width));
 		--tap-target: 44px;
@@ -257,7 +262,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--text-highlight);
+		outline: 2px solid var(--accent-text);
 		outline-offset: 3px;
 	}
 
@@ -343,8 +348,10 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	}
 
 	.btn-primary:hover {
-		background-color: var(--text-normal);
+		background-color: var(--text-highlight);
 		color: var(--bg-base);
+		border-color: var(--accent);
+		box-shadow: 0 0 var(--space-3) var(--accent-glow);
 		transform: translateY(-2px);
 	}
 
@@ -353,15 +360,16 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		color: var(--text-highlight);
 	}
 
-	.btn-secondary:hover {
-		border-color: var(--text-highlight);
+	.btn-secondary:hover,
+	.btn-secondary:focus-visible {
+		border-color: var(--accent-border);
 		background-color: var(--surface-50);
 	}
 
 	@media (max-width: 1000px) {
 		:root {
 			--header-top: var(--space-3);
-			--header-bar-height: 3.5rem;
+			--header-bar-height: 3.75rem;
 		}
 	}
 

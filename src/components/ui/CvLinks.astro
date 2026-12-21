@@ -7,15 +7,16 @@ import UiIcon from './UiIcon.astro';
 interface Props {
   lang: Locale;
   showIcon?: boolean;
+  iconSize?: number;
 }
 
-const { lang, showIcon = false } = Astro.props;
+const { lang, showIcon = false, iconSize = 16 } = Astro.props;
 const t = getDictionary(lang);
 ---
 
 <div class="cv-links" role="group" aria-label={t.common.cv}>
   <a href={profile.cvUrl} class="btn btn-secondary" download={profile.cvFileName}>
-    {showIcon && <UiIcon name="contact-cv" size={16} />}
+    {showIcon && <UiIcon name="contact-cv" size={iconSize} />}
     <span>{t.common.cv}</span>
   </a>
 </div>
