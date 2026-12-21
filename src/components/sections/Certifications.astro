@@ -125,6 +125,40 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     font-size: 0.8125rem;
   }
 
+  @media (min-width: 1024px) {
+    .certifications-section {
+      padding-block: var(--space-4);
+    }
+
+    .certifications-section :global(.section-title) {
+      margin-bottom: var(--space-4);
+    }
+
+    .cert-grid {
+      gap: 0.875rem;
+    }
+
+    .cert-card {
+      gap: 0.375rem;
+      padding: var(--space-4) 1.125rem;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+    }
+
+    .detail {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    .cert-card :global(.verify) {
+      margin-top: auto;
+      min-height: 2.5rem;
+      padding-block: var(--space-1);
+    }
+  }
+
   @media (max-width: 640px) {
     .cert-grid {
       gap: 0.875rem;
