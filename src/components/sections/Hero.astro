@@ -4,6 +4,7 @@ import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
 import CvLinks from '../ui/CvLinks.astro';
 import ProfileCard from '../ui/ProfileCard.astro';
+import UiIcon from '../ui/UiIcon.astro';
 
 interface Props {
   lang: Locale;
@@ -15,20 +16,25 @@ const t = getDictionary(lang);
 
 <section id="hero" class="hero container" aria-labelledby="hero-title">
   <div class="hero-content">
-    <p class="greeting">{t.hero.greeting}</p>
     <h1 id="hero-title" class="title">{profile.name}</h1>
     <p class="subtitle">{t.hero.subtitle}</p>
     <p class="description">{t.hero.description}</p>
-    <p class="location">{profile.location[lang]}</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">{t.hero.viewProjects}</a>
+      <a href="#projects" class="btn btn-primary">
+        <UiIcon name="hero-projects" size={16} />
+        <span>{t.hero.viewProjects}</span>
+      </a>
       <a
-        href={`${profile.whatsappUrl}?text=${encodeURIComponent(t.hero.whatsappMessage)}`}
+        href={profile.whatsappUrl}
         class="btn btn-secondary"
         target="_blank"
         rel="noopener noreferrer"
-      >{t.hero.getInTouch}</a>
-      <CvLinks lang={lang} />
+        aria-label={t.hero.whatsappLabel.replace('{number}', profile.whatsappNumber)}
+      >
+        <UiIcon name="hero-whatsapp" size={16} />
+        <span>{t.hero.phone}</span>
+      </a>
+      <CvLinks lang={lang} showIcon />
     </div>
   </div>
   <ProfileCard lang={lang} />
@@ -54,11 +60,6 @@ const t = getDictionary(lang);
     min-width: 0;
   }
 
-  .greeting {
-    font-size: 1.0625rem;
-    color: var(--text-normal);
-  }
-
   .title {
     font-size: clamp(2.75rem, 5.2vw, 4.5rem);
     line-height: 1;
@@ -79,20 +80,19 @@ const t = getDictionary(lang);
     color: var(--text-normal);
   }
 
-  .location {
-    color: var(--text-muted);
-    font-size: 0.9375rem;
-  }
-
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
+    gap: var(--space-3);
+    margin-top: var(--space-3);
   }
 
   .hero-actions :global(.cv-links) {
     display: contents;
+  }
+
+  .hero-actions :global(.btn) {
+    white-space: nowrap;
   }
 
   @media (max-width: 900px) {
@@ -113,7 +113,7 @@ const t = getDictionary(lang);
     }
 
     .hero-content {
-      min-height: calc(100dvh - var(--header-height) - 2rem);
+      min-height: calc(100dvh - var(--header-height) - var(--space-6));
       justify-content: center;
     }
 
@@ -127,7 +127,7 @@ const t = getDictionary(lang);
       grid-column: 1 / -1;
     }
 
-    .hero-actions .btn {
+    .hero-actions :global(.btn) {
       width: 100%;
       min-width: 0;
       min-height: var(--tap-target);

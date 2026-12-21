@@ -81,6 +81,7 @@ const dialogId = `project-preview-${project.id}`;
     color-scheme: dark;
     background: transparent;
     border: 0;
+    border-radius: var(--radius-ui);
     opacity: 1;
     transform: translate(-50%, -50%);
     transition: none;
@@ -104,7 +105,8 @@ const dialogId = `project-preview-${project.id}`;
     min-height: 0;
     padding: var(--space-5);
     background: var(--surface-100);
-    border: var(--border-width) solid var(--border-300);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
   }
 
   .dialog-header {
@@ -143,7 +145,8 @@ const dialogId = `project-preview-${project.id}`;
     font-size: 1.75rem;
     line-height: 1;
     background: transparent;
-    border: var(--border-width) solid var(--border-400);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
     cursor: pointer;
     transition: color var(--transition), background-color var(--transition);
   }
@@ -167,7 +170,8 @@ const dialogId = `project-preview-${project.id}`;
     max-height: 62dvh;
     overflow: hidden;
     background: var(--surface-50);
-    border: var(--border-width) solid var(--border-300);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
   }
 
   .full-image {

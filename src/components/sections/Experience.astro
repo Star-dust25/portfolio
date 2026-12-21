@@ -83,7 +83,8 @@ const t = getDictionary(lang);
     gap: var(--space-4);
     padding: var(--space-5);
     background-color: var(--surface-100);
-    border: var(--border-width) solid var(--border-300);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
   }
 
   .experience-header {
@@ -188,9 +189,9 @@ const t = getDictionary(lang);
     justify-content: center;
     height: 3.5rem;
     padding: var(--space-2) var(--space-4);
-    background-color: #fafafa;
-    border-radius: 10px;
-    border: var(--border-width) solid transparent;
+    background-color: var(--text-highlight);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
     transition: border-color var(--transition), transform var(--transition);
   }
 
@@ -267,8 +268,6 @@ const t = getDictionary(lang);
       width: 100%;
       height: 3.25rem;
       padding: 0.5rem 1.25rem;
-      background-color: #fafafa;
-      border-radius: 8px;
     }
 
     .logo-plate img {

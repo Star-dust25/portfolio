@@ -11,21 +11,17 @@ export const es: Dictionary = {
     cv: 'CV',
   },
   hero: {
-    greeting: 'Hola, soy',
-    subtitle:
-      'Estudiante de Ingeniería de Sistemas e Informática (UTP Piura) | Desarrollador Backend & Full Stack',
-    description:
-      'Construyo APIs y aplicaciones web de punta a punta: bases de datos relacionales, lógica de negocio con Java/Spring Boot y Go, e interfaces con Angular y React.',
+    subtitle: 'Desarrollador Backend y Full Stack',
+    description: 'Diseño APIs, bases de datos y aplicaciones web robustas.',
     viewProjects: 'Ver proyectos',
-    getInTouch: 'Contactar',
-    whatsappMessage: 'Hola Diego, vi tu portafolio y me gustaría conversar contigo.',
+    phone: 'Número',
+    whatsappLabel: 'Número de WhatsApp: escribir al {number}',
     profileCard: {
-      availability: 'Disponible · Remoto',
-      fields: { university: 'Universidad', stack: 'Stack core' },
+      location: 'Piura, Perú (Remoto)',
+      fields: { university: 'Formación', stack: 'Stack principal' },
       values: {
-        role: 'Backend & Full Stack',
-        university: 'UTP Piura · 8vo Ciclo',
-        stack: 'Java · Spring Boot · Go · Angular',
+        university: 'UTP Piura, 8vo Ciclo',
+        stack: 'Java, Spring Boot, Go, Angular',
       },
       links: 'Perfiles',
       avatarAlt: 'Avatar de perfil de Diego Garcia',

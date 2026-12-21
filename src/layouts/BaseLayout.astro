@@ -149,6 +149,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--surface-50: #0a0a0a;
 		--surface-100: #171717;
 		--surface-200: #262626;
+		--surface-floating: rgb(10 10 10 / 88%);
 		--border-300: #373737;
 		--border-400: #737373;
 		--text-muted: #a3a3a3; /* 8.9:1 sobre #000, 7.6:1 sobre #171717 */
@@ -171,6 +172,9 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 
 		/* Bordes y radios */
 		--border-width: 1px;
+		--border-ui: var(--border-width) solid var(--border-300);
+		--radius-ui: 1rem;
+		--radius-small: var(--space-2);
 
 		/* Capas */
 		--z-header: 1000;
@@ -178,7 +182,9 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--z-skip: 1100;
 
 		/* Layout */
-		--header-height: 5rem;
+		--header-top: var(--space-4);
+		--header-bar-height: 4rem;
+		--header-height: calc(var(--header-top) + var(--header-bar-height) + var(--space-2));
 		--footer-height: calc(var(--space-6) * 2 + 1.4rem + var(--border-width));
 		--tap-target: 44px;
 		--measure: 65ch;
@@ -264,6 +270,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		background-color: var(--text-highlight);
 		color: var(--bg-base);
 		font-weight: 600;
+		border-radius: var(--radius-ui);
 		transform: translateY(-200%);
 	}
 
@@ -314,6 +321,8 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		gap: var(--space-2);
+		min-width: var(--tap-target);
 		min-height: var(--tap-target);
 		padding: var(--space-3) var(--space-6);
 		font-family: var(--font-body);
@@ -324,7 +333,8 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		letter-spacing: 1px;
 		cursor: pointer;
 		transition: all var(--transition);
-		border: var(--border-width) solid transparent;
+		border: var(--border-ui);
+		border-radius: var(--radius-ui);
 	}
 
 	.btn-primary {
@@ -341,7 +351,6 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	.btn-secondary {
 		background-color: transparent;
 		color: var(--text-highlight);
-		border-color: var(--border-400);
 	}
 
 	.btn-secondary:hover {
@@ -349,9 +358,15 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		background-color: var(--surface-50);
 	}
 
+	@media (max-width: 1000px) {
+		:root {
+			--header-top: var(--space-3);
+			--header-bar-height: 3.5rem;
+		}
+	}
+
 	@media (max-width: 768px) {
 		:root {
-			--header-height: 64px;
 			--footer-height: calc(var(--space-4) * 2 + 1.4rem + var(--border-width));
 		}
 

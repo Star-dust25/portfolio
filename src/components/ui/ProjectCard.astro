@@ -87,7 +87,8 @@ const previewDialogId = `project-preview-${project.id}`;
     min-height: 100%;
     padding: var(--space-4);
     background: var(--surface-100);
-    border: var(--border-width) solid var(--border-300);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
     transition: border-color var(--transition);
   }
 
@@ -141,7 +142,8 @@ const previewDialogId = `project-preview-${project.id}`;
     margin: calc(var(--space-2) * -1);
     color: var(--text-muted);
     background: transparent;
-    border: var(--border-width) solid transparent;
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
     cursor: pointer;
     transition: color var(--transition), border-color var(--transition),
       background-color var(--transition);

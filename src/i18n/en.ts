@@ -11,21 +11,17 @@ export const en: Dictionary = {
     cv: 'CV',
   },
   hero: {
-    greeting: "Hi, I'm",
-    subtitle:
-      'Systems & Informatics Engineering Student (UTP Piura) | Backend & Full Stack Developer',
-    description:
-      'I build APIs and web applications end to end: relational databases, business logic with Java/Spring Boot and Go, and interfaces with Angular and React.',
+    subtitle: 'Backend & Full Stack Developer',
+    description: 'I build reliable APIs, databases and web applications.',
     viewProjects: 'View projects',
-    getInTouch: 'Get in touch',
-    whatsappMessage: 'Hi Diego, I saw your portfolio and would like to get in touch.',
+    phone: 'Phone',
+    whatsappLabel: 'Phone: message on WhatsApp ({number})',
     profileCard: {
-      availability: 'Available · Remote',
-      fields: { university: 'University', stack: 'Core stack' },
+      location: 'Piura, Peru (Remote)',
+      fields: { university: 'Education', stack: 'Core stack' },
       values: {
-        role: 'Backend & Full Stack',
-        university: 'UTP Piura · 8th Cycle',
-        stack: 'Java · Spring Boot · Go · Angular',
+        university: 'UTP Piura, 8th Cycle',
+        stack: 'Java, Spring Boot, Go, Angular',
       },
       links: 'Profiles',
       avatarAlt: 'Profile avatar for Diego Garcia',

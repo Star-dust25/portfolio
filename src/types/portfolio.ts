@@ -36,6 +36,8 @@ export type UiIconName =
   | 'metric-trophy'
   | 'metric-graduation'
   | 'metric-globe'
+  | 'hero-projects'
+  | 'hero-whatsapp'
   | 'contact-mail'
   | 'contact-linkedin'
   | 'contact-github'
@@ -144,16 +146,15 @@ export interface Dictionary {
     cv: string;
   };
   hero: {
-    greeting: string;
     subtitle: string;
     description: string;
     viewProjects: string;
-    getInTouch: string;
-    whatsappMessage: string;
+    phone: string;
+    whatsappLabel: string;
     profileCard: {
-      availability: string;
+      location: string;
       fields: Record<'university' | 'stack', string>;
-      values: Record<'role' | 'university' | 'stack', string>;
+      values: Record<'university' | 'stack', string>;
       links: string;
       avatarAlt: string;
     };

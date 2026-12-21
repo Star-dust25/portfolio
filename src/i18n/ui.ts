@@ -25,7 +25,7 @@ export const ui = {
   languageLabel: { es: 'Idioma', en: 'Language' },
   openMenu: { es: 'Abrir menú', en: 'Open menu' },
   closeMenu: { es: 'Cerrar menú', en: 'Close menu' },
-  homeLabel: { es: 'STARDUST. - Inicio', en: 'STARDUST. - Home' },
+  homeLabel: { es: 'STARDUST - Inicio', en: 'STARDUST - Home' },
 } satisfies Record<string, Localized<string>>;
 
 export const localeNames: Record<Locale, string> = { es: 'ES', en: 'EN' };

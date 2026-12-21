@@ -74,6 +74,7 @@ const t = getDictionary(lang);
     color-scheme: dark;
     background: transparent;
     border: 0;
+    border-radius: var(--radius-ui);
     transform: translate(-50%, -50%);
   }
 
@@ -93,7 +94,8 @@ const t = getDictionary(lang);
     gap: var(--space-4);
     padding: var(--space-5);
     background: var(--surface-100);
-    border: var(--border-width) solid var(--border-300);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
   }
 
   .dialog-header {
@@ -131,7 +133,8 @@ const t = getDictionary(lang);
     font-size: 1.75rem;
     line-height: 1;
     background: transparent;
-    border: var(--border-width) solid var(--border-400);
+    border: var(--border-ui);
+    border-radius: var(--radius-ui);
     cursor: pointer;
     transition: color var(--transition), background-color var(--transition);
   }
