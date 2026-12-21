@@ -16,19 +16,17 @@ const t = getDictionary(lang);
 
 <section id="about" class="section surface-alt" aria-labelledby="about-title">
   <div class="container">
-    <SectionHeader id="about-title" title={t.about.title} />
     <div class="about-grid">
       <div class="about-text">
+        <SectionHeader id="about-title" title={t.about.title} />
         <p class="lead">{t.about.lead}</p>
         {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <ul class="pillars" aria-label={t.about.title}>
           {
             t.about.pillars.map((pillar) => (
-              <li>
+              <li data-card-spotlight>
+                <UiIcon name={pillar.icon} size={30} />
                 <span class="pillar-label">{pillar.label}</span>
-                <span class="pillar-icon">
-                  <UiIcon name={pillar.icon} size={20} />
-                </span>
               </li>
             ))
           }
@@ -36,21 +34,18 @@ const t = getDictionary(lang);
       </div>
       <ul class="about-stats">
         {
-          metrics.map((metric, index) => (
-            <li class="stat-card" data-stat-card style={`--scale: ${metric.scale}%`}>
+          metrics.map((metric) => (
+            <li class="stat-card" data-card-spotlight>
               <div class="stat-header">
-                <span class="stat-tag"><span class="stat-index" aria-hidden="true">// {String(index + 1).padStart(2, '0')} / </span>{metric.tag[lang]}</span>
-                <span class="stat-icon">
-                  <UiIcon name={metric.icon} size={22} />
-                </span>
+                <span class="stat-tag">{metric.tag[lang]}</span>
+                <UiIcon name={metric.icon} size={32} />
               </div>
               <span class="stat-value">{metric.value[lang]}</span>
-              <span class="stat-divider" aria-hidden="true"></span>
               <span class="stat-label">{metric.label[lang]}</span>
               {metric.id === 'datathon' && (
                 <button
                   id={`open-datathon-evidence-${lang}`}
-                  class="evidence-trigger"
+                  class="btn btn-secondary evidence-trigger"
                   type="button"
                   data-dialog-trigger={`datathon-evidence-${lang}`}
                   aria-label={t.about.evidence.openLabel}
@@ -60,7 +55,6 @@ const t = getDictionary(lang);
                   {t.about.evidence.openLabel}
                 </button>
               )}
-              <span class="scale-track" aria-hidden="true"><span class="scale-bar"></span></span>
             </li>
           ))
         }
@@ -72,142 +66,83 @@ const t = getDictionary(lang);
 
 <style>
   #about {
-    padding-block: var(--space-6);
+    scroll-margin-top: 0;
+    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) calc(var(--space-6) + var(--space-2));
+  }
+
+  #about > .container {
+    max-width: 1220px;
   }
 
   #about :global(.section-title) {
-    margin-bottom: var(--space-5);
-  }
-
-  @media (min-width: 1024px) {
-    #about {
-      display: flex;
-      align-items: center;
-      min-height: calc(100dvh - var(--header-height));
-      padding-block: var(--space-6);
-    }
-
-    #about > .container {
-      width: 100%;
-    }
-  }
-
-  @media (max-width: 1023px) {
-    #about {
-      min-height: auto;
-    }
+    font-size: clamp(2rem, 3.9vw, 3.25rem);
+    margin-bottom: var(--space-1);
   }
 
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(var(--space-7) + var(--space-2));
     align-items: start;
   }
 
   .about-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
-    font-size: 1.125rem;
+    gap: var(--space-3);
+    min-width: 0;
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.6;
     color: var(--text-normal);
   }
 
   .lead {
     color: var(--text-highlight);
-    font-size: 1.1875rem;
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
     font-weight: 500;
-    line-height: 1.55;
   }
 
   .pillars {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: var(--space-2);
-    border: var(--border-ui);
-    border-radius: var(--radius-ui);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-1);
   }
 
   .pillars li {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-3);
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-3) 1.15rem;
+    background-color: var(--surface-100);
+    border-radius: var(--radius-ui);
     color: var(--text-normal);
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    font-size: clamp(1rem, 1.25vw, 1.0625rem);
+    line-height: 1.4;
   }
 
   .pillar-label {
     min-width: 0;
   }
 
-  .pillar-icon {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-normal);
-    opacity: 1;
-  }
-
-  .pillars li + li {
-    border-left: var(--border-width) solid var(--border-300);
-  }
-
   .about-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: var(--space-3);
-    perspective: 900px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: calc(var(--space-4) + var(--space-1));
+    min-width: 0;
   }
 
   .stat-card {
-    --reveal-order: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    min-height: 11rem;
-    padding: calc(var(--space-4) + var(--border-width)) var(--space-4) var(--space-4);
-    overflow: hidden;
-    position: relative;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-4) calc(var(--space-4) + var(--space-1));
     background-color: var(--surface-100);
-    border: var(--border-ui);
     border-radius: var(--radius-ui);
-    transform-origin: 50% 100%;
-  }
-
-  .stat-index {
-    color: var(--accent);
-    white-space: pre;
-  }
-
-  .evidence-trigger {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--tap-target);
-    padding: var(--space-1) var(--space-2);
-    color: var(--text-muted);
-    font: inherit;
-    font-size: 0.625rem;
-    font-weight: 600;
-    white-space: nowrap;
-    background: var(--surface-50);
-    border: var(--border-ui);
-    border-radius: var(--radius-ui);
-    cursor: pointer;
-    transition: color var(--transition), border-color var(--transition),
-      background-color var(--transition);
-  }
-
-  .evidence-trigger:hover,
-  .evidence-trigger:focus-visible {
-    color: var(--text-highlight);
-    background-color: var(--surface-200);
-    border-color: var(--accent-border);
   }
 
   .stat-header {
@@ -218,51 +153,18 @@ const t = getDictionary(lang);
     min-height: 2rem;
   }
 
-  .stat-icon {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    opacity: 1;
-  }
-
-  .evidence-trigger + .scale-track {
-    margin-top: var(--space-2);
-  }
-
-  .stat-card:nth-child(2) { --reveal-order: 1; }
-  .stat-card:nth-child(3) { --reveal-order: 2; }
-  .stat-card:nth-child(4) { --reveal-order: 3; }
-
-  .stat-card[data-reveal='pending'] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .stat-card[data-reveal='visible'] {
-    opacity: 1;
-    animation: stat-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--reveal-order) * 100ms);
-  }
-
   .stat-tag {
     min-width: 0;
-    color: var(--text-muted);
+    color: var(--accent-text);
     font-family: var(--font-display);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-  }
-
-  .stat-divider {
-    width: 100%;
-    height: var(--border-width);
-    background: var(--border-300);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
   }
 
   .stat-value {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     line-height: 1.1;
     text-transform: uppercase;
     color: var(--text-highlight);
@@ -270,163 +172,70 @@ const t = getDictionary(lang);
   }
 
   .stat-label {
-    font-size: 0.875rem;
+    font-size: clamp(0.9375rem, 1.17vw, 1rem);
+    line-height: 1.35;
     color: var(--text-muted);
+    overflow-wrap: anywhere;
   }
 
-  .scale-track {
-    width: 100%;
-    height: 2px;
+  .evidence-trigger {
     margin-top: auto;
-    background: var(--surface-200);
+    width: 100%;
+    padding: var(--space-2);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    text-transform: none;
+    letter-spacing: normal;
   }
 
-  .scale-bar {
-    display: block;
-    width: var(--scale);
-    height: 100%;
-    background: var(--accent);
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-
-  .stat-card[data-reveal='pending'] .scale-bar {
-    transform: scaleX(1);
-  }
-
-  .stat-card[data-reveal='visible'] .scale-bar {
-    animation: scale-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--reveal-order) * 100ms);
-  }
-
-  @keyframes stat-enter {
-    from { opacity: 0.6; transform: translateY(0.5rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes scale-enter {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .stat-card[data-reveal='pending'],
-    .stat-card[data-reveal='visible'] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-      animation: none;
+  @media (min-width: 1024px) {
+    #about {
+      min-height: 100svh;
     }
 
-    .stat-card[data-reveal='pending'] .scale-bar,
-    .stat-card[data-reveal='visible'] .scale-bar {
-      transform: none;
-      transition: none;
-      animation: none;
-    }
-  }
-
-  @media (max-width: 768px) {
     .about-grid {
-      grid-template-columns: 1fr;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-6);
     }
-
-    .pillars {
-      grid-template-columns: 1fr;
-    }
-
-    .pillars li + li {
-      border-left: 0;
-      border-top: var(--border-width) solid var(--border-300);
-    }
   }
 
-  @media (min-width: 340px) and (max-width: 640px) {
-    .lead {
-      font-size: 1.0625rem;
-      line-height: 1.55;
-    }
-
-    .about-text > p:not(.lead) {
-      font-size: 0.9375rem;
-      line-height: 1.5;
-    }
-
-    .pillars {
-      gap: 0;
-    }
-
-    .pillars li {
-      padding: var(--space-2) var(--space-3);
-      font-size: 0.75rem;
-    }
-
+  @media (max-width: 560px) {
     .about-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
+      gap: var(--space-4);
     }
 
     .stat-card {
-      min-width: 0;
-      min-height: 0;
-      padding: calc(0.875rem + var(--border-width)) 0.875rem 0.875rem;
-      gap: var(--space-2);
-    }
-
-    .stat-header {
-      align-items: flex-start;
-      min-height: 2.75rem;
-    }
-
-    .stat-icon {
-      margin-top: 0.0625rem;
-    }
-
-    .stat-tag {
-      font-size: 0.6875rem;
-      line-height: 1.3;
+      padding: var(--space-3);
     }
 
     .evidence-trigger {
-      width: 100%;
-      padding: var(--space-1);
-      font-size: 0.625rem;
+      padding-inline: var(--space-1);
     }
 
-    .stat-value {
-      font-size: clamp(1.25rem, 5.5vw, 1.6rem);
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      line-height: 1.35;
+    .stat-header {
+      flex-direction: column-reverse;
+      align-items: flex-start;
     }
   }
 
-  @media (max-width: 339px) {
+  @media (max-width: 349px) {
     .about-stats {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-card {
+      padding: var(--space-4);
+    }
+
+    .stat-header {
+      flex-direction: row;
+      align-items: center;
     }
   }
 </style>
-
-<script>
-  const cards = document.querySelectorAll<HTMLElement>('[data-stat-card]');
-
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute('data-reveal', 'visible');
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    cards.forEach((card) => {
-      card.setAttribute('data-reveal', 'pending');
-      observer.observe(card);
-    });
-  }
-</script>

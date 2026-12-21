@@ -12,7 +12,7 @@ const { name, size = 16, class: className } = Astro.props;
 const iconFiles = import.meta.glob<string>('../../assets/ui/*.svg', {
   eager: true,
   import: 'default',
-  query: '?url',
+  query: '?url&no-inline',
 });
 
 const iconUrlsByName = new Map<string, string>(

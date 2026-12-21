@@ -136,7 +136,6 @@ export interface StatMetric {
   tag: Localized<string>;
   value: Localized<string>;
   label: Localized<string>;
-  scale: number;
 }
 
 export interface Dictionary {
@@ -199,6 +198,7 @@ export interface Dictionary {
     dates: string;
     location: string;
     institutions: string;
+    technologies: string;
   };
   projects: {
     title: string;

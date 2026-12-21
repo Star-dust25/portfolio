@@ -139,6 +139,39 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 				if (document.querySelector('dialog[open]')) updateModalCenterOffset();
 			});
 		</script>
+		<script>
+			const cards = document.querySelectorAll<HTMLElement>('[data-card-spotlight]');
+			const spotlightMedia = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+			let listeners: AbortController | undefined;
+
+			const syncSpotlights = (): void => {
+				listeners?.abort();
+				cards.forEach((card) => card.removeAttribute('data-spotlight'));
+				if (!spotlightMedia.matches) return;
+
+				listeners = new AbortController();
+				const options = { signal: listeners.signal };
+
+				cards.forEach((card) => {
+					card.addEventListener('pointermove', (event) => {
+						if (event.pointerType === 'touch') return;
+						const bounds = card.getBoundingClientRect();
+						const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+						const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+						card.style.setProperty('--mx', `${x * 100}%`);
+						card.style.setProperty('--my', `${y * 100}%`);
+						card.setAttribute('data-spotlight', '');
+					}, options);
+
+					const reset = (): void => card.removeAttribute('data-spotlight');
+					card.addEventListener('pointerleave', reset, options);
+					card.addEventListener('pointercancel', reset, options);
+				});
+			};
+
+			syncSpotlights();
+			spotlightMedia.addEventListener('change', syncSpotlights);
+		</script>
 	</body>
 </html>
 
@@ -149,6 +182,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--surface-50: #0a0a0a;
 		--surface-100: #171717;
 		--surface-200: #262626;
+		--surface-logo: #f4f4f5;
 		--surface-floating: rgb(10 10 10 / 88%);
 		--border-300: #373737;
 		--border-400: #737373;
@@ -180,6 +214,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--border-ui: var(--border-width) solid var(--border-300);
 		--radius-ui: 1rem;
 		--radius-small: var(--space-2);
+		--radius-logo: 0.625rem;
 
 		/* Capas */
 		--z-header: 1000;
@@ -190,6 +225,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--header-top: var(--space-4);
 		--header-bar-height: 4.375rem;
 		--header-height: calc(var(--header-top) + var(--header-bar-height) + var(--space-2));
+		--section-anchor-padding: calc(var(--header-height) + var(--space-5));
 		--footer-height: calc(var(--space-6) * 2 + 1.4rem + var(--border-width));
 		--tap-target: 44px;
 		--measure: 65ch;
@@ -320,6 +356,38 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		background-color: var(--surface-50);
 		border-top: var(--border-width) solid var(--border-300);
 		border-bottom: var(--border-width) solid var(--border-300);
+	}
+
+	[data-card-spotlight] {
+		border: var(--border-ui);
+	}
+
+	@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		[data-card-spotlight] {
+			position: relative;
+			isolation: isolate;
+			transition: border-color var(--transition);
+		}
+
+		[data-card-spotlight]::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			border-radius: inherit;
+			background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 65%);
+			opacity: 0;
+			transition: opacity var(--transition);
+		}
+
+		[data-card-spotlight][data-spotlight] {
+			border-color: var(--accent-border);
+		}
+
+		[data-card-spotlight][data-spotlight]::before {
+			opacity: 1;
+		}
 	}
 
 	.btn {

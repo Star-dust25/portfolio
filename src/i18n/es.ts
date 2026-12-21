@@ -47,23 +47,23 @@ export const es: Dictionary = {
   },
   about: {
     title: 'Sobre mí',
-    lead: 'Estudio Ingeniería de Sistemas e Informática en la UTP Piura y me enfoco en el desarrollo backend y full stack: APIs REST con Java/Spring Boot y Go, bases de datos relacionales y aplicaciones web con Angular y React.',
+    lead: 'Estudio Ingeniería de Sistemas e Informática, pertenezco al décimo superior y recibí una beca por excelencia académica.',
     paragraphs: [
-      'He llevado proyectos de punta a punta, desde hackathons de 48 horas hasta sistemas en producción, con especial atención a la seguridad, el rendimiento y las pruebas automatizadas.',
+      'Llevo proyectos de punta a punta, desde hackathons de 48 horas hasta producción, con arquitectura limpia, seguridad, rendimiento y pruebas automatizadas.',
     ],
     pillars: [
-      { label: 'APIs & Bases de Datos', icon: 'pillar-database' },
-      { label: 'Seguridad & Concurrencia', icon: 'pillar-security' },
+      { label: 'APIs y Bases de Datos', icon: 'pillar-database' },
+      { label: 'Seguridad y Concurrencia', icon: 'pillar-security' },
       { label: 'Entrega End-to-End', icon: 'pillar-layers' },
     ],
     evidence: {
       openLabel: 'Ver evidencia',
       closeLabel: 'Cerrar reconocimiento',
-      badge: '2DO PUESTO · MINAM 2026',
+      badge: '2DO PUESTO, MINAM 2026',
       title: 'Datathon Ambiental Universitaria 2026',
-      description: 'Reconocimiento impulsado por el Ministerio del Ambiente (MINAM), el Gobierno Regional de Piura (GORE Piura), el Colegio de Ingenieros del Perú — Consejo Departamental Piura (CIP Piura) y el Proyecto Bosque Seco, por el Proyecto PULSO.',
+      description: 'Reconocimiento impulsado por el Ministerio del Ambiente (MINAM), el Gobierno Regional de Piura (GORE Piura), el Colegio de Ingenieros del Perú (Consejo Departamental de Piura, CIP Piura) y el Proyecto Bosque Seco, por el Proyecto PULSO.',
       imageAlt: 'Constancia del segundo puesto del equipo UTP Piura en la Datathon Ambiental 2026.',
-      cta: 'Ver convocatoria en SINIA · MINAM',
+      cta: 'Ver convocatoria de MINAM en SINIA',
       url: 'https://sinia.minam.gob.pe/portal/datathon-ambiental-2026/',
     },
   },
@@ -72,6 +72,7 @@ export const es: Dictionary = {
     dates: 'Periodo',
     location: 'Ubicación',
     institutions: 'Instituciones',
+    technologies: 'Tecnologías',
   },
   projects: {
     title: 'Proyectos',
