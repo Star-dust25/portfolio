@@ -8,7 +8,7 @@ export const en: Dictionary = {
   },
   common: {
     opensInNewTab: 'opens in a new tab',
-    cv: 'Curriculum Vitae',
+    cv: 'CV',
   },
   hero: {
     greeting: "Hi, I'm",
@@ -38,9 +38,9 @@ export const en: Dictionary = {
       'I have taken projects end to end, from 48-hour hackathons to production systems, with particular attention to security, performance and automated testing.',
     ],
     pillars: [
-      '01 · APIs & Databases',
-      '02 · Security & Concurrency',
-      '03 · End-to-End Delivery',
+      { label: 'APIs & Databases', icon: 'pillar-database' },
+      { label: 'Security & Concurrency', icon: 'pillar-security' },
+      { label: 'End-to-End Delivery', icon: 'pillar-layers' },
     ],
     evidence: {
       openLabel: 'View award',
@@ -87,6 +87,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Let's connect",
+    availability: 'Available · Piura / Remote',
     text: 'Have an opportunity, a project, or want to talk about backend development? My inbox is open.',
     email: 'Send email',
     linkedin: 'LinkedIn',

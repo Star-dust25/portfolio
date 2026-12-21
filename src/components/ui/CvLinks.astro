@@ -2,16 +2,22 @@
 import { profile } from '../../data/profile';
 import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
+import UiIcon from './UiIcon.astro';
 
 interface Props {
   lang: Locale;
+  showIcon?: boolean;
 }
 
-const t = getDictionary(Astro.props.lang);
+const { lang, showIcon = false } = Astro.props;
+const t = getDictionary(lang);
 ---
 
 <div class="cv-links" role="group" aria-label={t.common.cv}>
-  <a href={profile.cvUrl} class="btn btn-secondary" download={profile.cvFileName}>{t.common.cv}</a>
+  <a href={profile.cvUrl} class="btn btn-secondary" download={profile.cvFileName}>
+    {showIcon && <UiIcon name="contact-cv" size={16} />}
+    <span>{t.common.cv}</span>
+  </a>
 </div>
 
 <style>
@@ -19,6 +25,10 @@ const t = getDictionary(Astro.props.lang);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
+  }
+
+  .cv-links :global(.btn) {
+    gap: var(--space-2);
   }
 
   @media (max-width: 480px) {

@@ -4,6 +4,7 @@ import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
 import EvidenceModal from '../ui/EvidenceModal.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
+import UiIcon from '../ui/UiIcon.astro';
 
 interface Props {
   lang: Locale;
@@ -21,7 +22,16 @@ const t = getDictionary(lang);
         <p class="lead">{t.about.lead}</p>
         {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <ul class="pillars" aria-label={t.about.title}>
-          {t.about.pillars.map((pillar) => <li>{pillar}</li>)}
+          {
+            t.about.pillars.map((pillar) => (
+              <li>
+                <span class="pillar-label">{pillar.label}</span>
+                <span class="pillar-icon">
+                  <UiIcon name={pillar.icon} size={20} />
+                </span>
+              </li>
+            ))
+          }
         </ul>
       </div>
       <ul class="about-stats">
@@ -30,6 +40,9 @@ const t = getDictionary(lang);
             <li class="stat-card" data-stat-card style={`--scale: ${metric.scale}%`}>
               <div class="stat-header">
                 <span class="stat-tag">{metric.tag[lang]}</span>
+                <span class="stat-icon">
+                  <UiIcon name={metric.icon} size={22} />
+                </span>
               </div>
               <span class="stat-value">{metric.value[lang]}</span>
               <span class="stat-divider" aria-hidden="true"></span>
@@ -115,10 +128,27 @@ const t = getDictionary(lang);
   }
 
   .pillars li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
     padding: var(--space-3) var(--space-3);
     color: var(--text-normal);
     font-size: 0.8125rem;
     line-height: 1.45;
+  }
+
+  .pillar-label {
+    min-width: 0;
+  }
+
+  .pillar-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-normal);
+    opacity: 1;
   }
 
   .pillars li + li {
@@ -188,6 +218,15 @@ const t = getDictionary(lang);
     min-height: 2rem;
   }
 
+  .stat-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
   .evidence-trigger + .scale-track {
     margin-top: var(--space-2);
   }
@@ -208,6 +247,7 @@ const t = getDictionary(lang);
   }
 
   .stat-tag {
+    min-width: 0;
     color: var(--text-muted);
     font-family: var(--font-display);
     font-size: 0.75rem;
@@ -337,6 +377,10 @@ const t = getDictionary(lang);
     .stat-header {
       align-items: flex-start;
       min-height: 2.75rem;
+    }
+
+    .stat-icon {
+      margin-top: 0.0625rem;
     }
 
     .stat-tag {

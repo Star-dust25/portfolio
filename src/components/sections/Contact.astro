@@ -5,6 +5,7 @@ import type { Locale } from '../../types/portfolio';
 import CvLinks from '../ui/CvLinks.astro';
 import ExternalLink from '../ui/ExternalLink.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
+import UiIcon from '../ui/UiIcon.astro';
 
 interface Props {
   lang: Locale;
@@ -16,19 +17,28 @@ const t = getDictionary(lang);
 
 <section id="contact" class="section contact-section" aria-labelledby="contact-title">
   <div class="container contact">
+    <p class="contact-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>{t.contact.availability}</span>
+    </p>
     <SectionHeader id="contact-title" title={t.contact.title} />
     <p class="text">{t.contact.text}</p>
     <p class="location">{profile.location[lang]}</p>
     <div class="actions">
-      <a href={`mailto:${profile.email}`} class="btn btn-primary">{t.contact.email}</a>
+      <a href={`mailto:${profile.email}`} class="btn btn-primary">
+        <UiIcon name="contact-mail" size={16} />
+        <span>{t.contact.email}</span>
+      </a>
       <ExternalLink href={profile.linkedinUrl} lang={lang} class="btn btn-secondary">
-        {t.contact.linkedin}
+        <UiIcon name="contact-linkedin" size={16} />
+        <span>{t.contact.linkedin}</span>
       </ExternalLink>
       <ExternalLink href={profile.githubUrl} lang={lang} class="btn btn-secondary">
-        {t.contact.github}
+        <UiIcon name="contact-github" size={16} />
+        <span>{t.contact.github}</span>
       </ExternalLink>
     </div>
-    <CvLinks lang={lang} />
+    <CvLinks lang={lang} showIcon />
   </div>
 </section>
 
@@ -51,6 +61,27 @@ const t = getDictionary(lang);
     margin-bottom: 0;
   }
 
+  .contact-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .status-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-normal);
+    box-shadow: 0 0 0 3px rgb(212 212 212 / 10%);
+  }
+
   .text {
     font-size: 1.125rem;
     color: var(--text-normal);
@@ -66,6 +97,10 @@ const t = getDictionary(lang);
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-4);
+  }
+
+  .actions :global(.btn) {
+    gap: var(--space-2);
   }
 
   @media (max-width: 480px) {

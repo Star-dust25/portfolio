@@ -8,7 +8,7 @@ export const es: Dictionary = {
   },
   common: {
     opensInNewTab: 'se abre en una pestaña nueva',
-    cv: 'Currículum Vitae',
+    cv: 'CV',
   },
   hero: {
     greeting: 'Hola, soy',
@@ -38,9 +38,9 @@ export const es: Dictionary = {
       'He llevado proyectos de punta a punta, desde hackathons de 48 horas hasta sistemas en producción, con especial atención a la seguridad, el rendimiento y las pruebas automatizadas.',
     ],
     pillars: [
-      '01 · APIs & Bases de Datos',
-      '02 · Seguridad & Concurrencia',
-      '03 · Entrega End-to-End',
+      { label: 'APIs & Bases de Datos', icon: 'pillar-database' },
+      { label: 'Seguridad & Concurrencia', icon: 'pillar-security' },
+      { label: 'Entrega End-to-End', icon: 'pillar-layers' },
     ],
     evidence: {
       openLabel: 'Ver evidencia',
@@ -87,6 +87,7 @@ export const es: Dictionary = {
   },
   contact: {
     title: 'Conectemos',
+    availability: 'Disponible · Piura / Remoto',
     text: '¿Tienes una oportunidad, un proyecto o quieres conversar sobre desarrollo backend? Mi bandeja está abierta.',
     email: 'Enviar correo',
     linkedin: 'LinkedIn',

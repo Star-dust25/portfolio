@@ -8,7 +8,7 @@ export const profile = {
   githubUrl: 'https://github.com/Star-dust25',
   cvUrl: '/cv/CV_Diego_Garcia.pdf',
   cvFileName: 'CV_Diego_Garcia.pdf',
-  badgeId: 'ID // STARDUST-25',
+  badgeId: 'STARDUST-25',
   shortName: 'Diego Garcia',
   handle: '@Star-dust25',
   year: 2026,

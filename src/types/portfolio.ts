@@ -28,6 +28,24 @@ export type IconName =
   | 'tailwindcss'
   | 'typescript';
 
+export type UiIconName =
+  | 'pillar-database'
+  | 'pillar-security'
+  | 'pillar-layers'
+  | 'metric-cert'
+  | 'metric-trophy'
+  | 'metric-graduation'
+  | 'metric-globe'
+  | 'contact-mail'
+  | 'contact-linkedin'
+  | 'contact-github'
+  | 'contact-cv';
+
+export interface AboutPillar {
+  label: string;
+  icon: UiIconName;
+}
+
 export type ProjectLinkKind = 'demo' | 'repo' | 'backend' | 'frontend';
 
 export interface ProjectLink {
@@ -112,6 +130,7 @@ export type CertificationAction =
 
 export interface StatMetric {
   id: string;
+  icon: UiIconName;
   tag: Localized<string>;
   value: Localized<string>;
   label: Localized<string>;
@@ -143,7 +162,7 @@ export interface Dictionary {
     title: string;
     lead: string;
     paragraphs: string[];
-    pillars: string[];
+    pillars: AboutPillar[];
     evidence: {
       openLabel: string;
       closeLabel: string;
@@ -175,6 +194,7 @@ export interface Dictionary {
   };
   contact: {
     title: string;
+    availability: string;
     text: string;
     email: string;
     linkedin: string;
