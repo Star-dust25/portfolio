@@ -1,19 +1,26 @@
+import type { ImageMetadata } from 'astro';
 import type { IssuerId } from '../types/portfolio';
 
 export interface IssuerBadgeData {
   /** Emblema tipográfico de respaldo cuando aún no existe el logo en disco. */
   monogram: string;
-  /** Logo opcional: `src/assets/issuers/<issuerId>.(svg|png)`. */
+  /** Logo opcional: `src/assets/issuers/<issuerId>.(svg|png|jpg|jpeg|webp)`. */
   logo?: ImageMetadata;
 }
 
-const logoFiles = import.meta.glob<ImageMetadata>('../assets/issuers/*.{svg,png}', {
-  eager: true,
-  import: 'default',
-});
+const logoFiles = import.meta.glob<ImageMetadata>(
+  '../assets/issuers/*.{svg,png,jpg,jpeg,webp}',
+  { eager: true, import: 'default' },
+);
 
-const findLogo = (id: IssuerId): ImageMetadata | undefined =>
-  Object.entries(logoFiles).find(([path]) => path.split('/').pop()?.replace(/\.(svg|png)$/, '') === id)?.[1];
+const fileKey = (path: string): string =>
+  (path.split('/').pop() ?? '').replace(/\.[^.]+$/, '').toLowerCase();
+
+const logosById = new Map<string, ImageMetadata>(
+  Object.entries(logoFiles).map(([path, logo]) => [fileKey(path), logo]),
+);
+
+const findLogo = (id: IssuerId): ImageMetadata | undefined => logosById.get(id);
 
 const monograms: Record<IssuerId, string> = {
   minam: 'MN',
