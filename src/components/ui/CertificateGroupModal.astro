@@ -1,10 +1,12 @@
 ---
-import type { CertificateDocument, Locale, Localized } from '../../types/portfolio';
+import type { CertificateDocument, IssuerId, Locale, Localized } from '../../types/portfolio';
 import { getDictionary } from '../../i18n/ui';
 import ExternalLink from './ExternalLink.astro';
+import IssuerBadge from './IssuerBadge.astro';
 
 interface Props {
   dialogId: string;
+  issuerId: IssuerId;
   title: Localized<string>;
   issuer: Localized<string>;
   period: Localized<string>;
@@ -12,7 +14,7 @@ interface Props {
   lang: Locale;
 }
 
-const { dialogId, title, issuer, period, documents, lang } = Astro.props;
+const { dialogId, issuerId, title, issuer, period, documents, lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
@@ -24,6 +26,7 @@ const t = getDictionary(lang);
 >
   <article class="dialog-card">
     <header class="dialog-header">
+      <IssuerBadge issuerId={issuerId} lang={lang} size="md" />
       <div class="dialog-heading">
         <p class="issuer">{issuer[lang]} <span aria-hidden="true">·</span> {period[lang]}</p>
         <h2 id={`${dialogId}-title`}>{title[lang]}</h2>
@@ -101,6 +104,7 @@ const t = getDictionary(lang);
   }
 
   .dialog-heading {
+    flex: 1;
     min-width: 0;
   }
 

@@ -5,6 +5,7 @@ const certificateUrl = (fileName: string): string => encodeURI(`/certificate/${f
 export const certifications: Certification[] = [
   {
     id: 'datathon',
+    issuerId: 'minam',
     title: {
       es: '2do Puesto — Datathon Ambiental Universitaria 2026',
       en: '2nd Place — University Environmental Datathon 2026',
@@ -22,6 +23,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'hackathon',
+    issuerId: 'utp-comercio',
     title: {
       es: 'Participación — VIII Hackathon UTP – El Comercio',
       en: 'Participation — VIII UTP – El Comercio Hackathon',
@@ -36,6 +38,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'efset',
+    issuerId: 'efset',
     title: {
       es: 'Inglés B2 Intermedio Alto — EF SET',
       en: 'English B2 Upper Intermediate — EF SET',
@@ -51,6 +54,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'cybersecurity',
+    issuerId: 'cisco',
     title: {
       es: 'Ruta de Ciberseguridad (4 certificaciones)',
       en: 'Cybersecurity Path (4 certifications)',
@@ -91,6 +95,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'utp-progressive',
+    issuerId: 'utp',
     title: {
       es: 'Certificaciones Progresivas UTP',
       en: 'UTP Progressive Certifications',
@@ -129,6 +134,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'python-workshop',
+    issuerId: 'utp',
     title: {
       es: 'Taller «Domina Python y Conquista el Mundo de los Datos»',
       en: 'Workshop “Master Python and Conquer the World of Data”',

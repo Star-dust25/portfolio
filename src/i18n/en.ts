@@ -77,6 +77,13 @@ export const en: Dictionary = {
     title: 'Achievements & certifications',
     closeDialog: 'Close certificates',
     openPdf: 'Open PDF',
+    issuerBadges: {
+      minam: 'MINAM emblem',
+      'utp-comercio': 'UTP and El Comercio emblem',
+      efset: 'EF SET emblem',
+      cisco: 'Cisco Networking Academy emblem',
+      utp: 'UTP emblem',
+    },
   },
   contact: {
     title: "Let's connect",

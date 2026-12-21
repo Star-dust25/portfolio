@@ -81,8 +81,11 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
+export type IssuerId = 'minam' | 'utp-comercio' | 'efset' | 'cisco' | 'utp';
+
 export interface Certification {
   id: string;
+  issuerId: IssuerId;
   title: Localized<string>;
   issuer: Localized<string>;
   date: Localized<string>;
@@ -168,6 +171,7 @@ export interface Dictionary {
     title: string;
     closeDialog: string;
     openPdf: string;
+    issuerBadges: Record<IssuerId, string>;
   };
   contact: {
     title: string;

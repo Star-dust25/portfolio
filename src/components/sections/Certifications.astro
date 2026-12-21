@@ -4,6 +4,7 @@ import { getDictionary } from '../../i18n/ui';
 import type { Locale } from '../../types/portfolio';
 import ExternalLink from '../ui/ExternalLink.astro';
 import CertificateGroupModal from '../ui/CertificateGroupModal.astro';
+import IssuerBadge from '../ui/IssuerBadge.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 
 interface Props {
@@ -22,7 +23,10 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
       {
         certifications.map((cert) => (
           <li class="cert-card">
-            <p class="date">{cert.date[lang]}</p>
+            <div class="cert-meta">
+              <IssuerBadge issuerId={cert.issuerId} lang={lang} />
+              <p class="date">{cert.date[lang]}</p>
+            </div>
             <h3>{cert.title[lang]}</h3>
             <p class="issuer">{cert.issuer[lang]}</p>
             {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
@@ -45,6 +49,7 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
             {cert.action?.kind === 'documents' && (
               <CertificateGroupModal
                 dialogId={cert.action.dialogId}
+                issuerId={cert.issuerId}
                 title={cert.title}
                 issuer={cert.issuer}
                 period={cert.date}
@@ -82,6 +87,12 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     padding: var(--space-3);
     background-color: var(--surface-100);
     border: var(--border-width) solid var(--border-300);
+  }
+
+  .cert-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .date {
