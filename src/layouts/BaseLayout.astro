@@ -76,6 +76,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		</script>
 		<script>
 			const root = document.documentElement;
+			const dialogTriggers = new WeakMap<HTMLDialogElement, HTMLButtonElement>();
 			const updateModalCenterOffset = (): void => {
 				const gutter = Math.max(0, window.innerWidth - root.clientWidth);
 				root.style.setProperty('--modal-center-offset-x', `${gutter / 2}px`);
@@ -85,7 +86,11 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 			};
 
 			document.querySelectorAll<HTMLDialogElement>('dialog[data-modal-dialog]').forEach((dialog) => {
-				dialog.addEventListener('close', syncModalState);
+				dialog.addEventListener('close', () => {
+					syncModalState();
+					dialogTriggers.get(dialog)?.focus({ preventScroll: true });
+					dialogTriggers.delete(dialog);
+				});
 				dialog.addEventListener('cancel', (event) => {
 					event.preventDefault();
 					dialog.close();
@@ -101,6 +106,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 					const dialog = document.getElementById(trigger.dataset.dialogTrigger ?? '');
 					if (dialog instanceof HTMLDialogElement && !dialog.open) {
 						updateModalCenterOffset();
+						dialogTriggers.set(dialog, trigger);
 						dialog.querySelector<HTMLImageElement>('[data-dialog-image]')?.setAttribute('loading', 'eager');
 						dialog.showModal();
 						root.classList.add('modal-open');

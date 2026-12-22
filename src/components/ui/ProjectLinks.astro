@@ -1,0 +1,83 @@
+---
+import { getDictionary } from '../../i18n/ui';
+import type { Locale, Project } from '../../types/portfolio';
+import ExternalLink from './ExternalLink.astro';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  project: Project;
+  lang: Locale;
+  includePreview?: boolean;
+  compact?: boolean;
+}
+
+const { project, lang, includePreview = false, compact = false } = Astro.props;
+const t = getDictionary(lang);
+const previewId = `project-preview-${project.id}`;
+---
+
+<ul class:list={['project-links', { compact }]}>
+  {project.links.map((link) => (
+    <li>
+      <ExternalLink href={link.url} lang={lang} class={compact && link.kind === 'demo' ? 'btn btn-primary' : 'btn btn-secondary'}>
+        {link.kind !== 'demo' && <UiIcon name="contact-github" size={16} />}
+        <span>{t.projects.links[link.kind]}</span>
+      </ExternalLink>
+    </li>
+  ))}
+  {includePreview && project.image && (
+    <li>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        data-dialog-trigger={previewId}
+        aria-haspopup="dialog"
+        aria-controls={previewId}
+        aria-label={t.projects.preview.openLabel.replace('{name}', project.name)}
+      >
+        <span>{t.projects.preview.label}</span>
+      </button>
+    </li>
+  )}
+</ul>
+
+<style>
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .project-links li {
+    display: flex;
+    flex: 1 1 7.5rem;
+    min-width: 0;
+  }
+
+  .project-links:not(.compact) :global(.btn) {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .project-links.compact {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .project-links.compact li {
+    flex: 0 0 auto;
+  }
+
+  @media (min-width: 640px) {
+    .project-links.compact {
+      flex-wrap: nowrap;
+    }
+  }
+</style>

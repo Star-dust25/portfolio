@@ -58,12 +58,11 @@ export interface ProjectLink {
 export interface Project {
   id: string;
   name: string;
-  subtitle: Localized<string>;
-  badges: Localized<string[]>;
-  description: Localized<string>;
+  label: Localized<string>;
+  summary: Localized<string>;
   image?: ImageMetadata;
   imageAlt?: Localized<string>;
-  metrics: Localized<string[]>;
+  highlights: Localized<string[]>;
   tags: string[];
   links: ProjectLink[];
 }
@@ -143,6 +142,7 @@ export interface Dictionary {
   common: {
     opensInNewTab: string;
     cv: string;
+    close: string;
   };
   hero: {
     subtitle: string;
@@ -202,7 +202,8 @@ export interface Dictionary {
   };
   projects: {
     title: string;
-    preview: { openLabel: string; closeLabel: string };
+    technologies: string;
+    preview: { label: string; openLabel: string; closeLabel: string };
     links: Record<ProjectLinkKind, string>;
   };
   stack: { title: string };

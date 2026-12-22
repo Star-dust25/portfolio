@@ -9,6 +9,7 @@ export const es: Dictionary = {
   common: {
     opensInNewTab: 'se abre en una pestaña nueva',
     cv: 'CV',
+    close: 'Cerrar',
   },
   hero: {
     subtitle: 'Desarrollador Backend y Full Stack',
@@ -76,15 +77,17 @@ export const es: Dictionary = {
   },
   projects: {
     title: 'Proyectos',
+    technologies: 'Tecnologías',
     preview: {
-      openLabel: 'Ver captura de {name}',
+      label: 'Vista previa',
+      openLabel: 'Vista previa de {name}',
       closeLabel: 'Cerrar captura del proyecto',
     },
     links: {
       demo: 'Ver demo',
       repo: 'GitHub',
-      backend: 'GitHub Backend',
-      frontend: 'GitHub Frontend',
+      backend: 'Backend',
+      frontend: 'Frontend',
     },
   },
   stack: { title: 'Stack' },

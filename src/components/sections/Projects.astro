@@ -1,7 +1,7 @@
 ---
 import { projects } from '../../data/projects';
 import { getDictionary } from '../../i18n/ui';
-import type { Locale, ProjectWithImage } from '../../types/portfolio';
+import type { Locale } from '../../types/portfolio';
 import ProjectCard from '../ui/ProjectCard.astro';
 import ProjectPreviewModal from '../ui/ProjectPreviewModal.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -18,16 +18,15 @@ const t = getDictionary(lang);
   <div class="container">
     <SectionHeader id="projects-title" title={t.projects.title} />
 
-    <ul class="projects-grid">
+    <ul class="projects-list" data-project-accordion>
       {
-        projects.map((project, index) => (
+        projects.map((project) => (
           <li class="projects-item">
-            <ProjectCard project={project} lang={lang} index={String(index + 1).padStart(2, '0')} />
+            <ProjectCard project={project} lang={lang} />
             {project.image && (
               <ProjectPreviewModal
-                project={project as ProjectWithImage}
+                project={{ ...project, image: project.image }}
                 lang={lang}
-                index={String(index + 1).padStart(2, '0')}
               />
             )}
           </li>
@@ -38,30 +37,58 @@ const t = getDictionary(lang);
 </section>
 
 <style>
-  .projects-section {
-    padding-block: var(--space-5);
+  #projects {
+    scroll-margin-top: 0;
+    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) var(--space-7);
   }
 
-  .projects-grid {
+  #projects > .container {
+    max-width: 1220px;
+  }
+
+  #projects :global(.section-title) {
+    font-size: clamp(2rem, 3.9vw, 3.25rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .projects-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
 
   .projects-item {
-    display: flex;
     min-width: 0;
   }
 
-  @media (min-width: 680px) {
-    .projects-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1080px) {
-    .projects-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (min-width: 1024px) {
+    #projects {
+      min-height: 100svh;
     }
   }
 </style>
+
+<script>
+  const accordion = document.querySelector<HTMLElement>('[data-project-accordion]');
+  const triggers = accordion?.querySelectorAll<HTMLButtonElement>('[data-project-toggle]');
+
+  if (accordion && triggers) {
+    accordion.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const clicked = event.target.closest<HTMLButtonElement>('[data-project-toggle]');
+      if (!clicked || !accordion.contains(clicked)) return;
+
+      const open = clicked.getAttribute('aria-expanded') !== 'true';
+      triggers.forEach((trigger) => {
+        const expanded = open && trigger === clicked;
+        const panel = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+        if (!panel) return;
+        if (!expanded && panel.contains(document.activeElement)) clicked.focus({ preventScroll: true });
+
+        trigger.setAttribute('aria-expanded', String(expanded));
+        panel.setAttribute('aria-hidden', String(!expanded));
+        panel.inert = !expanded;
+      });
+    });
+  }
+</script>
