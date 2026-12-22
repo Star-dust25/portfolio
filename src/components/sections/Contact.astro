@@ -13,145 +13,250 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
+const copy = t.common.emailCopy;
 ---
 
-<section id="contact" class="section contact-section" aria-labelledby="contact-title">
-  <div class="container contact">
-    <p class="contact-status">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>{t.contact.availability}</span>
-    </p>
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
     <SectionHeader id="contact-title" title={t.contact.title} />
-    <p class="text">{t.contact.text}</p>
-    <p class="location">{profile.location[lang]}</p>
-    <div class="actions">
-      <a href={`mailto:${profile.email}`} class="btn btn-primary">
-        <UiIcon name="contact-mail" size={16} />
-        <span>{t.contact.email}</span>
-      </a>
-      <ExternalLink href={profile.linkedinUrl} lang={lang} class="btn btn-secondary">
-        <UiIcon name="contact-linkedin" size={16} />
-        <span>{t.contact.linkedin}</span>
-      </ExternalLink>
-      <ExternalLink href={profile.githubUrl} lang={lang} class="btn btn-secondary">
-        <UiIcon name="contact-github" size={16} />
-        <span>{t.contact.github}</span>
-      </ExternalLink>
-    </div>
-    <CvLinks lang={lang} showIcon />
+
+    <article class="contact-card" data-card-spotlight aria-labelledby="contact-heading">
+      <div class="contact-intro">
+        <p class="eyebrow">{profile.location[lang]}</p>
+        <h3 id="contact-heading">{t.contact.heading}</h3>
+        <p class="description">{t.contact.text}</p>
+
+        <div class="email-block" data-email-copy>
+          <span class="email-address" data-email>{profile.email}</span>
+          <div class="email-actions">
+            <a href={`mailto:${profile.email}`} class="btn btn-primary">
+              <UiIcon name="contact-mail" size={18} />
+              <span>{t.contact.email}</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary copy-button"
+              data-copy
+              data-copied={copy.copied}
+              data-manual={copy.manual}
+            >{t.contact.copy}</button>
+          </div>
+          <span class="sr-only" data-feedback aria-live="polite" data-success={copy.announcement} data-failure={copy.failure}></span>
+        </div>
+      </div>
+
+      <div class="contact-channels">
+        <h3 class="eyebrow">{t.contact.channels}</h3>
+        <div class="channel-grid">
+          <ExternalLink href={profile.whatsappUrl} lang={lang} class="btn btn-secondary">
+            <UiIcon name="hero-whatsapp" size={18} />
+            <span>{t.contact.whatsapp}</span>
+          </ExternalLink>
+          <ExternalLink href={profile.linkedinUrl} lang={lang} class="btn btn-secondary">
+            <UiIcon name="contact-linkedin" size={18} />
+            <span>{t.contact.linkedin}</span>
+          </ExternalLink>
+          <ExternalLink href={profile.githubUrl} lang={lang} class="btn btn-secondary">
+            <UiIcon name="contact-github" size={18} />
+            <span>{t.contact.github}</span>
+          </ExternalLink>
+          <CvLinks lang={lang} showIcon iconSize={18} />
+        </div>
+        <div class="orcid-row">
+          <span>{t.contact.orcid}</span>
+          <ExternalLink href={profile.orcidUrl} lang={lang} class="orcid-link">
+            <span>{profile.orcidId}</span>
+          </ExternalLink>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
+<script>
+  import { bindEmailCopy } from '../ui/emailCopy';
+
+  const scope = document.querySelector<HTMLElement>('[data-email-copy]');
+  if (scope) bindEmailCopy(scope);
+</script>
+
 <style>
-  .contact {
+  #contact {
+    scroll-margin-top: 0;
+    min-height: calc(100svh - var(--footer-height));
+    padding-block: var(--section-anchor-padding) var(--space-7);
+  }
+
+  #contact > .container {
+    max-width: 1220px;
+  }
+
+  #contact :global(.section-title) {
+    font-size: clamp(2rem, 3.9vw, 3.25rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 2.5rem;
+    padding: var(--space-6);
+    background: var(--surface-100);
+    border-radius: var(--radius-ui);
+  }
+
+  .contact-intro,
+  .contact-channels {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-5);
-    text-align: center;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
   }
 
-  .contact-section {
-    display: flex;
-    align-items: center;
-    min-height: calc(100dvh - var(--header-height) - var(--footer-height, 5rem));
-  }
-
-  .contact :global(.section-title) {
-    margin-bottom: 0;
-  }
-
-  .contact-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    color: var(--text-muted);
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+  .eyebrow {
+    color: var(--accent-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
     text-transform: uppercase;
   }
 
-  .status-dot {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-normal);
-    box-shadow: 0 0 0 3px rgb(212 212 212 / 10%);
+  #contact-heading {
+    font-size: clamp(1.875rem, 2.5vw, 2.125rem);
   }
 
-  .text {
-    font-size: 1.125rem;
+  .description {
     color: var(--text-normal);
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
-  .location {
-    color: var(--text-muted);
-  }
-
-  .actions,
-  .contact :global(.cv-links) {
+  .email-block {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    width: 100%;
+    min-width: 0;
   }
 
-  .contact :global(.btn) {
+  .email-address {
+    color: var(--text-highlight);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .email-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .contact-card :global(.btn) {
+    gap: var(--space-2);
+    padding: var(--space-2) 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-transform: none;
+    letter-spacing: normal;
     white-space: nowrap;
   }
 
-  @media (max-width: 480px) {
-    .actions {
-      width: 100%;
-    }
+  .contact-card :global(.btn-primary:hover) {
+    transform: none;
+    border-color: var(--accent-border);
+    box-shadow: none;
+  }
 
-    .actions .btn,
-    .actions :global(.btn) {
-      width: 100%;
+  .copy-button {
+    min-width: 9rem;
+  }
+
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .channel-grid :global(.cv-links) {
+    display: contents;
+  }
+
+  .channel-grid :global(.btn) {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .orcid-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    width: 100%;
+    margin-top: auto;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .orcid-row :global(.orcid-link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .orcid-row :global(.orcid-link:hover) {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .contact-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
     }
   }
 
   @media (max-width: 640px) {
-    .contact-section {
-      min-height: auto;
-      padding-block: 3.5rem;
+    #contact {
+      padding-bottom: var(--space-5);
     }
 
-    .contact {
-      gap: var(--space-4);
+    .contact-card {
+      padding: 1.25rem;
     }
 
-    .text {
-      font-size: 1rem;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: 100%;
-      gap: var(--space-3);
-    }
-
-    .actions :global(a) {
-      width: 100%;
-      min-width: 0;
+    .contact-card :global(.btn) {
       padding-inline: var(--space-2);
       font-size: 0.8125rem;
     }
 
-    .actions :global(a:first-child) {
-      grid-column: 1 / -1;
+    .email-actions {
+      align-items: stretch;
     }
 
-    .contact :global(.cv-links) {
-      width: 100%;
+    .copy-button {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
-    .contact :global(.cv-links .btn) {
-      width: 100%;
+    .orcid-row {
+      gap: var(--space-2);
+    }
+  }
+
+  @media (max-width: 350px) {
+    .contact-card :global(.btn) {
+      font-size: 0.75rem;
     }
   }
 </style>

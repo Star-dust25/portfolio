@@ -13,7 +13,7 @@ const t = getDictionary(Astro.props.lang);
 <footer class="footer">
   <div class="container footer-container">
     <p>&copy; {profile.year} {profile.name}</p>
-    <p>{t.footer.credits}</p>
+    <a href="#top" class="back-to-top">{t.footer.backToTop}</a>
   </div>
 </footer>
 
@@ -22,8 +22,8 @@ const t = getDictionary(Astro.props.lang);
     display: flex;
     align-items: center;
     min-height: var(--footer-height);
-    padding: var(--space-6) 0;
-    border-top: var(--border-width) solid var(--border-300);
+    padding: var(--space-4) 0;
+    border-top: var(--border-width) solid var(--surface-200);
     font-size: 0.875rem;
     color: var(--text-muted);
   }
@@ -31,16 +31,26 @@ const t = getDictionary(Astro.props.lang);
   .footer-container {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+    max-width: 1220px;
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    min-width: var(--tap-target);
+    color: var(--text-normal);
+  }
+
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
+    color: var(--accent-text);
   }
 
   @media (max-width: 640px) {
-    .footer {
-      min-height: auto;
-      padding-block: var(--space-4);
-    }
-
     .footer-container {
       flex-direction: column;
       align-items: center;

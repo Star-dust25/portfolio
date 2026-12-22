@@ -28,7 +28,7 @@ const backId = `profile-back-${lang}`;
       <header class="card-head">
         <div class="card-heading">
           <span class="badge-id">{profile.badgeId}</span>
-          <span class="location">{card.location}</span>
+          <span class="location">{profile.location[lang]}</span>
         </div>
         <button type="button" class="btn btn-secondary flip-button" data-flip aria-pressed="false" aria-label={card.flipLabel} aria-controls={backId}>
           {card.flip}
@@ -95,7 +95,7 @@ const backId = `profile-back-${lang}`;
           <dd>{card.back.languageValue}</dd>
         </div>
         <div class="detail-row orcid-row">
-          <dt>{card.back.orcid}</dt>
+          <dt>{t.contact.orcid}</dt>
           <dd>
             <ExternalLink href={profile.orcidUrl} lang={lang} class="orcid-link">
               <span>{profile.orcidId}</span>
@@ -110,10 +110,10 @@ const backId = `profile-back-${lang}`;
               type="button"
               class="btn btn-secondary copy-button"
               data-copy
-              data-copied={card.back.copied}
-              data-manual={card.back.copyManual}
+              data-copied={t.common.emailCopy.copied}
+              data-manual={t.common.emailCopy.manual}
             >{card.back.copy}</button>
-            <span class="sr-only" data-feedback aria-live="polite" data-success={card.back.copyAnnouncement} data-failure={card.back.copyFailed}></span>
+            <span class="sr-only" data-feedback aria-live="polite" data-success={t.common.emailCopy.announcement} data-failure={t.common.emailCopy.failure}></span>
           </dd>
         </div>
       </dl>
@@ -491,33 +491,19 @@ const backId = `profile-back-${lang}`;
 </style>
 
 <script>
+  import { bindEmailCopy } from './emailCopy';
+
   document.querySelectorAll<HTMLElement>('[data-profile-card]').forEach((card) => {
     const flip = card.querySelector<HTMLElement>('[data-card-flip]');
     const front = card.querySelector<HTMLElement>('[data-front]');
     const back = card.querySelector<HTMLElement>('[data-back]');
     const forward = front?.querySelector<HTMLButtonElement>('[data-flip]');
     const backward = back?.querySelector<HTMLButtonElement>('[data-flip]');
-    const copy = back?.querySelector<HTMLButtonElement>('[data-copy]');
-    const email = back?.querySelector<HTMLElement>('[data-email]');
-    const feedback = back?.querySelector<HTMLElement>('[data-feedback]');
-    if (!flip || !front || !back || !forward || !backward || !copy || !email || !feedback) return;
-
-    const copyLabel = copy.textContent?.trim() ?? '';
-    let copyTimer: number | undefined;
-    let copyAttempt = 0;
-    const resetCopy = (): void => {
-      window.clearTimeout(copyTimer);
-      copy.textContent = copyLabel;
-      feedback.textContent = '';
-    };
+    if (!flip || !front || !back || !forward || !backward) return;
+    const resetCopy = bindEmailCopy(back);
 
     const setFlipped = (flipped: boolean): void => {
-      if (!flipped) {
-        copyAttempt++;
-        resetCopy();
-        const selection = window.getSelection();
-        if (selection?.containsNode(email, true)) selection.removeAllRanges();
-      }
+      if (!flipped) resetCopy?.();
       const active = flipped ? back : front;
       const inactive = flipped ? front : back;
       flip.dataset.flipped = String(flipped);
@@ -534,31 +520,6 @@ const backId = `profile-back-${lang}`;
 
     forward.addEventListener('click', () => setFlipped(true));
     backward.addEventListener('click', () => setFlipped(false));
-
-    copy.addEventListener('click', async () => {
-      const attempt = ++copyAttempt;
-      resetCopy();
-      let label = copy.dataset.copied ?? copyLabel;
-      let announcement = feedback.dataset.success ?? '';
-      try {
-        await navigator.clipboard.writeText(email.textContent?.trim() ?? '');
-      } catch {
-        if (back.inert || attempt !== copyAttempt) return;
-        const selection = window.getSelection();
-        if (selection) {
-          const range = document.createRange();
-          range.selectNodeContents(email);
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-        label = copy.dataset.manual ?? copyLabel;
-        announcement = feedback.dataset.failure ?? '';
-      }
-      if (attempt !== copyAttempt) return;
-      copy.textContent = label;
-      feedback.textContent = announcement;
-      copyTimer = window.setTimeout(resetCopy, 2000);
-    });
 
     const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
     const resetSpotlight = (): void => {

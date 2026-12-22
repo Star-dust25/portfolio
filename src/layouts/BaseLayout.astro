@@ -63,7 +63,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@200..700&display=swap"
 		/>
 </head>
-	<body>
+	<body id="top">
 		<a href="#main" class="skip-link">{ui.skipToContent[lang]}</a>
 		<slot />
 		<script is:inline>
@@ -232,7 +232,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--header-bar-height: 4.375rem;
 		--header-height: calc(var(--header-top) + var(--header-bar-height) + var(--space-2));
 		--section-anchor-padding: calc(var(--header-height) + var(--space-5));
-		--footer-height: calc(var(--space-6) * 2 + 1.4rem + var(--border-width));
+		--footer-height: calc(var(--tap-target) + var(--space-4) * 2 + var(--border-width));
 		--tap-target: 44px;
 		--measure: 65ch;
 		--transition: 0.3s ease;
@@ -448,10 +448,6 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	}
 
 	@media (max-width: 768px) {
-		:root {
-			--footer-height: calc(var(--space-4) * 2 + 1.4rem + var(--border-width));
-		}
-
 		.container {
 			padding-inline: var(--space-4);
 		}
@@ -463,6 +459,12 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		.section-title {
 			font-size: 2rem;
 			margin-bottom: var(--space-6);
+		}
+	}
+
+	@media (max-width: 640px) {
+		:root {
+			--footer-height: calc(var(--tap-target) + var(--space-4) * 2 + var(--space-1) + 1.4rem + var(--border-width));
 		}
 	}
 

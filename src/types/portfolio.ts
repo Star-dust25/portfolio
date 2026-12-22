@@ -141,6 +141,12 @@ export interface Dictionary {
     opensInNewTab: string;
     cv: string;
     close: string;
+    emailCopy: {
+      copied: string;
+      manual: string;
+      announcement: string;
+      failure: string;
+    };
   };
   hero: {
     subtitle: string;
@@ -149,7 +155,6 @@ export interface Dictionary {
     phone: string;
     whatsappLabel: string;
     profileCard: {
-      location: string;
       fields: Record<'university' | 'stack', string>;
       values: Record<'university', string>;
       links: string;
@@ -164,13 +169,8 @@ export interface Dictionary {
         availabilityValue: string;
         language: string;
         languageValue: string;
-        orcid: string;
         email: string;
         copy: string;
-        copied: string;
-        copyAnnouncement: string;
-        copyManual: string;
-        copyFailed: string;
         contact: string;
       };
     };
@@ -216,11 +216,15 @@ export interface Dictionary {
   };
   contact: {
     title: string;
-    availability: string;
+    heading: string;
     text: string;
     email: string;
+    copy: string;
+    channels: string;
+    whatsapp: string;
+    orcid: string;
     linkedin: string;
     github: string;
   };
-  footer: { credits: string };
+  footer: { backToTop: string };
 }

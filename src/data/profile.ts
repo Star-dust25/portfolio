@@ -26,7 +26,7 @@ export const profile = {
     en: 'Backend & Full Stack Developer',
   } satisfies Localized<string>,
   location: {
-    es: 'Piura, Perú · Disponibilidad remota',
-    en: 'Piura, Peru · Available remotely',
+    es: 'Piura, Perú (Remoto)',
+    en: 'Piura, Peru (Remote)',
   } satisfies Localized<string>,
 };
