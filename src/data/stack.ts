@@ -5,14 +5,13 @@ const profileSkills = {
   springboot: { name: 'Spring Boot', icon: 'springboot' },
   golang: { name: 'Go', icon: 'golang' },
   angular: { name: 'Angular', icon: 'angular' },
-} satisfies Record<string, Required<Skill>>;
+} satisfies Record<string, Skill>;
 
 export const profileStack = [profileSkills.java, profileSkills.springboot, profileSkills.golang, profileSkills.angular];
 
 export const stack: SkillCategory[] = [
   {
     id: 'core',
-    label: { es: 'Stack principal', en: 'Core stack' },
     skills: [
       profileSkills.java,
       profileSkills.springboot,
@@ -24,7 +23,6 @@ export const stack: SkillCategory[] = [
   },
   {
     id: 'applied',
-    label: { es: 'Aplicado en proyectos', en: 'Applied in projects' },
     skills: [
       { name: 'Python', icon: 'python' },
       { name: 'FastAPI', icon: 'fastapi' },
@@ -39,14 +37,13 @@ export const stack: SkillCategory[] = [
   },
   {
     id: 'infra',
-    label: { es: 'Infraestructura y datos', en: 'Infrastructure & data' },
     skills: [
       { name: 'Docker', icon: 'docker' },
       { name: 'Git', icon: 'git' },
       { name: 'GitHub', icon: 'github' },
       { name: 'GitHub Actions', icon: 'githubActions' },
       { name: 'Linux', icon: 'linux' },
-      { name: 'Excel & Power BI', icon: 'powerbi' },
+      { name: { es: 'Excel y Power BI', en: 'Excel and Power BI' }, icon: 'powerbi' },
     ],
   },
 ];

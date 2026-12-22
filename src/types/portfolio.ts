@@ -90,13 +90,12 @@ export interface ExperienceItem {
 }
 
 export interface Skill {
-  name: string;
-  icon?: IconName;
+  name: string | Localized<string>;
+  icon: IconName;
 }
 
 export interface SkillCategory {
-  id: string;
-  label: Localized<string>;
+  id: 'core' | 'applied' | 'infra';
   skills: Skill[];
 }
 
@@ -206,7 +205,10 @@ export interface Dictionary {
     preview: { label: string; openLabel: string; closeLabel: string };
     links: Record<ProjectLinkKind, string>;
   };
-  stack: { title: string };
+  stack: {
+    title: string;
+    groups: Record<SkillCategory['id'], string>;
+  };
   certifications: {
     title: string;
     closeDialog: string;

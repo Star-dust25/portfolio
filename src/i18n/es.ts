@@ -90,7 +90,14 @@ export const es: Dictionary = {
       frontend: 'Frontend',
     },
   },
-  stack: { title: 'Stack' },
+  stack: {
+    title: 'Stack',
+    groups: {
+      core: 'Núcleo principal',
+      applied: 'Aplicado en proyectos',
+      infra: 'Infraestructura y datos',
+    },
+  },
   certifications: {
     title: 'Logros y certificaciones',
     closeDialog: 'Cerrar certificados',
