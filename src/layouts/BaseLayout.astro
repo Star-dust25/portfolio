@@ -1,5 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import CursorBackground from '../components/ui/CursorBackground.astro';
 import { profile } from '../data/profile';
 import { defaultLocale, locales, ogLocales, ui } from '../i18n/ui';
 import type { Locale } from '../types/portfolio';
@@ -38,7 +39,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#000000" />
+		<meta name="theme-color" content="#0A0A0A" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
@@ -64,6 +65,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		/>
 </head>
 	<body id="top">
+		<CursorBackground />
 		<a href="#main" class="skip-link">{ui.skipToContent[lang]}</a>
 		<slot />
 		<script is:inline>
@@ -223,6 +225,8 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--radius-logo: 0.625rem;
 
 		/* Capas */
+		--z-background: 0;
+		--z-content: 1;
 		--z-header: 1000;
 		--z-menu: 1010;
 		--z-skip: 1100;
@@ -246,7 +250,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 
 	html {
 		font-family: var(--font-body);
-		background-color: var(--bg-base);
+		background-color: var(--surface-50);
 		color: var(--text-normal);
 		scroll-behavior: smooth;
 		scrollbar-gutter: stable;
@@ -263,8 +267,17 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		flex-direction: column;
 		line-height: 1.6;
 		overflow-x: hidden;
+		background-color: var(--surface-50);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body > main,
+	body > footer,
+	main > section {
+		position: relative;
+		z-index: var(--z-content);
+		background-color: transparent;
 	}
 
 	html:has(dialog[open]) body,
@@ -359,7 +372,6 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 	}
 
 	.surface-alt {
-		background-color: var(--surface-50);
 		border-top: var(--border-width) solid var(--border-300);
 		border-bottom: var(--border-width) solid var(--border-300);
 	}

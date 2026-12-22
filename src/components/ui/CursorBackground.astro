@@ -1,0 +1,122 @@
+<div class="cursor-background" data-cursor-background aria-hidden="true"></div>
+
+<style>
+  .cursor-background {
+    --cursor-x: 50vw;
+    --cursor-y: 50vh;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-background);
+    overflow: hidden;
+    contain: paint;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cursor-background {
+      transition: opacity var(--transition);
+    }
+
+    .cursor-background[data-active] {
+      opacity: 1;
+    }
+
+    .cursor-background::before,
+    .cursor-background::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .cursor-background::before {
+      background-image: radial-gradient(circle 520px at var(--cursor-x) var(--cursor-y), rgb(59 130 246 / 10%) 0%, rgb(59 130 246 / 3%) 42%, transparent 72%);
+    }
+
+    .cursor-background::after {
+      background-image: radial-gradient(circle, rgb(148 163 184 / 24%) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(circle 320px at var(--cursor-x) var(--cursor-y), rgb(0 0 0 / 90%) 0%, transparent 72%);
+      mask-image: radial-gradient(circle 320px at var(--cursor-x) var(--cursor-y), rgb(0 0 0 / 90%) 0%, transparent 72%);
+    }
+  }
+</style>
+
+<script>
+  const background = document.querySelector<HTMLElement>('[data-cursor-background]');
+
+  if (background) {
+    const media = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let listeners: AbortController | undefined;
+    let frame: number | null = null;
+    let initialized = false;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    const render = (): void => {
+      background.style.setProperty('--cursor-x', `${x.toFixed(2)}px`);
+      background.style.setProperty('--cursor-y', `${y.toFixed(2)}px`);
+    };
+
+    const animate = (): void => {
+      frame = null;
+      const dx = targetX - x;
+      const dy = targetY - y;
+
+      if (Math.hypot(dx, dy) < 0.5) {
+        x = targetX;
+        y = targetY;
+        render();
+        return;
+      }
+
+      x += dx * 0.14;
+      y += dy * 0.14;
+      render();
+      frame = window.requestAnimationFrame(animate);
+    };
+
+    const deactivate = (): void => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = null;
+      initialized = false;
+      background.removeAttribute('data-active');
+    };
+
+    const move = (event: PointerEvent): void => {
+      if (event.pointerType === 'touch') return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+
+      if (!initialized) {
+        initialized = true;
+        x = targetX;
+        y = targetY;
+        render();
+        background.setAttribute('data-active', '');
+        return;
+      }
+
+      if (frame === null && (x !== targetX || y !== targetY)) {
+        frame = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const sync = (): void => {
+      listeners?.abort();
+      deactivate();
+      if (!media.matches) return;
+
+      listeners = new AbortController();
+      const options = { passive: true, signal: listeners.signal };
+      window.addEventListener('pointermove', move, options);
+      document.documentElement.addEventListener('mouseleave', deactivate, options);
+      window.addEventListener('blur', deactivate, options);
+    };
+
+    sync();
+    media.addEventListener('change', sync);
+  }
+</script>
