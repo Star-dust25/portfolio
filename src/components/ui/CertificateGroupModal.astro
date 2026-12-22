@@ -9,25 +9,24 @@ interface Props {
   dialogId: string;
   issuerId: IssuerId;
   title: Localized<string>;
-  issuer: Localized<string>;
   period: Localized<string>;
   documents: CertificateDocument[];
   lang: Locale;
 }
 
-const { dialogId, issuerId, title, issuer, period, documents, lang } = Astro.props;
+const { dialogId, issuerId, title, period, documents, lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
 <ModalShell
   dialogId={dialogId}
   lang={lang}
-  label={`${issuer[lang]}, ${period[lang]}`}
+  label={`${t.certifications.issuers[issuerId]}, ${period[lang]}`}
   title={title[lang]}
   closeLabel={t.certifications.closeDialog}
   maxWidth="48rem"
 >
-  <IssuerBadge slot="icon" issuerId={issuerId} lang={lang} size="md" />
+  <IssuerBadge slot="icon" issuerId={issuerId} size="md" />
 
   <ul class="document-list">
     {documents.map((document) => (

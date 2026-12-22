@@ -22,13 +22,15 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     <ul class="cert-grid">
       {
         certifications.map((cert) => (
-          <li class="cert-card">
+          <li class="cert-card" data-card-spotlight>
             <div class="cert-meta">
-              <IssuerBadge issuerId={cert.issuerId} lang={lang} />
+              <div class="issuer">
+                <IssuerBadge issuerId={cert.issuerId} />
+                <span>{t.certifications.issuers[cert.issuerId]}</span>
+              </div>
               <p class="date">{cert.date[lang]}</p>
             </div>
             <h3>{cert.title[lang]}</h3>
-            <p class="issuer">{cert.issuer[lang]}</p>
             {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
             {cert.action?.kind === 'url' && (
               <ExternalLink href={cert.action.url} lang={lang} class="btn btn-secondary verify">
@@ -51,7 +53,6 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
                 dialogId={cert.action.dialogId}
                 issuerId={cert.issuerId}
                 title={cert.title}
-                issuer={cert.issuer}
                 period={cert.date}
                 documents={cert.action.documents}
                 lang={lang}
@@ -65,112 +66,112 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
 </section>
 
 <style>
-  .certifications-section {
-    padding-block: var(--space-6);
+  #certifications {
+    scroll-margin-top: 0;
+    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) var(--space-7);
   }
 
-  .certifications-section :global(.section-title) {
-    margin-bottom: var(--space-5);
+  #certifications > .container {
+    max-width: 1220px;
+  }
+
+  #certifications :global(.section-title) {
+    font-size: clamp(2rem, 3.9vw, 3.25rem);
+    margin-bottom: var(--space-4);
   }
 
   .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
   .cert-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 0.375rem;
     min-width: 0;
-    padding: var(--space-3);
+    padding: 1.15rem 1.25rem;
     background-color: var(--surface-100);
-    border: var(--border-ui);
     border-radius: var(--radius-ui);
   }
 
   .cert-meta {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
   }
 
-  .date {
+  .issuer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    color: var(--text-normal);
     font-size: 0.8125rem;
     font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .date {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-muted);
+    color: var(--accent-text);
+    white-space: nowrap;
   }
 
   h3 {
     font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .issuer {
-    color: var(--text-normal);
+    line-height: 1.2;
   }
 
   .detail {
-    font-size: 0.875rem;
+    margin-bottom: var(--space-1);
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--text-muted);
   }
 
   .cert-card :global(.verify) {
     margin-top: auto;
     align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
     min-height: var(--tap-target);
     padding: var(--space-2) var(--space-4);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  @media (min-width: 641px) {
+    .cert-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 1024px) {
-    .certifications-section {
-      padding-block: var(--space-4);
-    }
-
-    .certifications-section :global(.section-title) {
-      margin-bottom: var(--space-4);
+    #certifications {
+      min-height: 100svh;
     }
 
     .cert-grid {
-      gap: 0.875rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
     }
 
     .cert-card {
-      gap: 0.375rem;
-      padding: var(--space-4) 1.125rem calc(var(--space-4) - var(--space-1));
-    }
-
-    h3 {
-      font-size: 1.125rem;
-    }
-
-    .detail {
-      font-size: 0.8125rem;
-      line-height: 1.4;
-    }
-
-    .cert-card :global(.verify) {
-      margin-top: auto;
-      padding-block: var(--space-1);
+      min-height: 196px;
     }
   }
 
   @media (max-width: 640px) {
     .cert-grid {
-      gap: 0.875rem;
-    }
-
-    .cert-card {
-      padding: 1.125rem;
-    }
-
-    .cert-card :global(.verify) {
-      width: 100%;
-      min-height: var(--tap-target);
+      gap: var(--space-4);
     }
   }
 

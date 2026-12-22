@@ -105,7 +105,6 @@ export interface Certification {
   id: string;
   issuerId: IssuerId;
   title: Localized<string>;
-  issuer: Localized<string>;
   date: Localized<string>;
   detail?: Localized<string>;
   action?: CertificationAction;
@@ -213,7 +212,7 @@ export interface Dictionary {
     title: string;
     closeDialog: string;
     openPdf: string;
-    issuerBadges: Record<IssuerId, string>;
+    issuers: Record<IssuerId, string>;
   };
   contact: {
     title: string;

@@ -102,12 +102,12 @@ export const es: Dictionary = {
     title: 'Logros y certificaciones',
     closeDialog: 'Cerrar certificados',
     openPdf: 'Abrir PDF',
-    issuerBadges: {
-      minam: 'Emblema de MINAM',
-      'utp-comercio': 'Emblema de UTP y El Comercio',
-      efset: 'Emblema de EF SET',
-      cisco: 'Emblema de Cisco Networking Academy',
-      utp: 'Emblema de UTP',
+    issuers: {
+      minam: 'MINAM',
+      'utp-comercio': 'UTP y El Comercio',
+      efset: 'EF SET',
+      cisco: 'Cisco Networking Academy',
+      utp: 'UTP',
     },
   },
   contact: {

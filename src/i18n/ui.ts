@@ -15,7 +15,7 @@ export const navItems = [
   { id: 'experience', label: { es: 'Experiencia', en: 'Experience' } },
   { id: 'projects', label: { es: 'Proyectos', en: 'Projects' } },
   { id: 'stack', label: { es: 'Stack', en: 'Stack' } },
-  { id: 'certifications', label: { es: 'Logros', en: 'Awards' } },
+  { id: 'certifications', label: { es: 'Logros', en: 'Achievements' } },
   { id: 'contact', label: { es: 'Contacto', en: 'Contact' } },
 ] satisfies { id: string; label: Localized<string> }[];
 

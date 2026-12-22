@@ -99,15 +99,15 @@ export const en: Dictionary = {
     },
   },
   certifications: {
-    title: 'Achievements & certifications',
+    title: 'Achievements and certifications',
     closeDialog: 'Close certificates',
     openPdf: 'Open PDF',
-    issuerBadges: {
-      minam: 'MINAM emblem',
-      'utp-comercio': 'UTP and El Comercio emblem',
-      efset: 'EF SET emblem',
-      cisco: 'Cisco Networking Academy emblem',
-      utp: 'UTP emblem',
+    issuers: {
+      minam: 'MINAM',
+      'utp-comercio': 'UTP and El Comercio',
+      efset: 'EF SET',
+      cisco: 'Cisco Networking Academy',
+      utp: 'UTP',
     },
   },
   contact: {

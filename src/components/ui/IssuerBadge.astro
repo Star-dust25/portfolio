@@ -1,21 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import { issuers } from '../../data/issuers';
-import { getDictionary } from '../../i18n/ui';
-import type { IssuerId, Locale } from '../../types/portfolio';
+import type { IssuerId } from '../../types/portfolio';
 
 interface Props {
   issuerId: IssuerId;
-  lang: Locale;
   size?: 'sm' | 'md';
 }
 
-const { issuerId, lang, size = 'sm' } = Astro.props;
-const label = getDictionary(lang).certifications.issuerBadges[issuerId];
+const { issuerId, size = 'sm' } = Astro.props;
 const { logo, monogram } = issuers[issuerId];
 ---
 
-<span class:list={['issuer-badge', `is-${size}`, { 'has-logo': logo }]} role="img" aria-label={label}>
+<span class:list={['issuer-badge', `is-${size}`, { 'has-logo': logo }]} aria-hidden="true">
   {
     logo ? (
       <Image src={logo} alt="" width={64} height={64} class="issuer-logo" aria-hidden="true" />
@@ -37,7 +34,7 @@ const { logo, monogram } = issuers[issuerId];
     color: var(--text-highlight);
     background: var(--bg-base);
     border: var(--border-ui);
-    border-radius: var(--radius-small);
+    border-radius: 7px;
   }
 
   .issuer-badge.is-md {
@@ -48,7 +45,7 @@ const { logo, monogram } = issuers[issuerId];
   .issuer-badge.has-logo {
     padding: 2px;
     overflow: hidden;
-    background: var(--text-normal);
+    background: var(--surface-logo);
   }
 
   .issuer-badge :global(.issuer-logo) {
