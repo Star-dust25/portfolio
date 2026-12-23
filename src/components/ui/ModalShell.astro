@@ -23,6 +23,7 @@ const t = getDictionary(lang);
   aria-labelledby={`${dialogId}-title`}
 >
   <article class="modal-card">
+    <span class="modal-handle" aria-hidden="true"></span>
     <header class="modal-header">
       <slot name="icon" />
       <div class="modal-heading">
@@ -82,6 +83,10 @@ const t = getDictionary(lang);
     min-width: 0;
     min-height: 0;
     padding: var(--space-5);
+  }
+
+  .modal-handle {
+    display: none;
   }
 
   .modal-header {
@@ -190,20 +195,85 @@ const t = getDictionary(lang);
 
   @media (width < 640px) {
     .portfolio-modal {
-      width: calc(100% - var(--space-5));
+      inset: auto 0 0;
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 88svh;
+      border: 0;
+      border-top: var(--border-ui);
+      border-radius: 20px 20px 0 0;
+      transform: none;
+      flex-direction: column;
     }
 
     .modal-card {
-      gap: var(--space-3);
-      padding: var(--space-4);
+      gap: 0;
+      padding: 0 0 max(var(--space-4), env(safe-area-inset-bottom));
+    }
+
+    .modal-handle {
+      display: block;
+      flex: none;
+      width: 36px;
+      height: 4px;
+      margin: 10px auto 0;
+      border-radius: 999px;
+      background: var(--border-300);
+    }
+
+    .modal-header {
+      gap: var(--space-2);
+      padding: 14px var(--space-4) var(--space-3);
+    }
+
+    .modal-body {
+      flex: 1 1 auto;
+      padding: 0 var(--space-4) var(--space-3);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-body :global(.modal-image) {
+      width: 100%;
     }
 
     .modal-footer {
-      gap: var(--space-2);
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+      width: 100%;
+      padding: var(--space-3) var(--space-4) 0;
     }
 
     .modal-footer :global(.btn) {
+      min-width: 0;
+      width: 100%;
+      min-height: 46px;
       padding: var(--space-2) var(--space-3);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .modal-close {
+      margin-left: 0;
+    }
+  }
+
+  @media (width < 640px) and (prefers-reduced-motion: no-preference) {
+    .portfolio-modal[open] {
+      animation: sheet-enter 200ms ease-out;
+    }
+
+    @keyframes sheet-enter {
+      from {
+        transform: translateY(16px);
+      }
+
+      to {
+        transform: translateY(0);
+      }
     }
   }
 </style>
