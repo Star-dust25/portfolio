@@ -14,19 +14,32 @@ interface Props {
 const { project, lang, includePreview = false, compact = false } = Astro.props;
 const t = getDictionary(lang);
 const previewId = `project-preview-${project.id}`;
+const hasPreview = Boolean(includePreview && project.image);
+const hasDemo = project.links.some((link) => link.kind === 'demo');
 ---
 
-<ul class:list={['project-links', { compact }]}>
+<ul
+  class:list={['project-links', { compact }]}
+  data-has-preview={hasPreview ? 'true' : undefined}
+  data-link-count={project.links.length}
+>
   {project.links.map((link) => (
-    <li>
+    <li
+      class="project-link-item"
+      data-primary={
+        !hasPreview && (project.links.length === 1 || (hasDemo && link.kind === 'demo'))
+          ? 'true'
+          : undefined
+      }
+    >
       <ExternalLink href={link.url} lang={lang} class={compact && link.kind === 'demo' ? 'btn btn-primary' : 'btn btn-secondary'}>
         {link.kind !== 'demo' && <UiIcon name="contact-github" size={16} />}
         <span>{t.projects.links[link.kind]}</span>
       </ExternalLink>
     </li>
   ))}
-  {includePreview && project.image && (
-    <li>
+  {hasPreview && (
+    <li class="project-preview-item">
       <button
         type="button"
         class="btn btn-secondary"
@@ -78,6 +91,46 @@ const previewId = `project-preview-${project.id}`;
   @media (min-width: 640px) {
     .project-links.compact {
       flex-wrap: nowrap;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .project-links:not(.compact) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .project-links:not(.compact) li {
+      flex: initial;
+    }
+
+    .project-links:not(.compact) .project-preview-item {
+      order: -1;
+      grid-column: 1 / -1;
+    }
+
+    .project-links:not(.compact)[data-link-count='1'] .project-link-item {
+      grid-column: 1 / -1;
+    }
+
+    .project-links:not(.compact) :global(.btn) {
+      min-height: var(--tap-target);
+      padding: var(--space-2) 0.625rem;
+      border-radius: var(--space-3);
+      gap: var(--space-2);
+      background-color: #101010;
+      border-color: var(--border-300);
+      color: var(--text-highlight);
+      font-weight: 500;
+    }
+
+    .project-links:not(.compact) .project-preview-item :global(.btn),
+    .project-links:not(.compact):not([data-has-preview]) .project-link-item[data-primary='true'] :global(.btn) {
+      background-color: var(--text-highlight);
+      border-color: var(--text-highlight);
+      color: var(--surface-50);
+      font-weight: 600;
     }
   }
 

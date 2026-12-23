@@ -66,6 +66,22 @@ const t = getDictionary(lang);
       min-height: 100svh;
     }
   }
+
+  @media (max-width: 767px) {
+    #projects {
+      min-height: calc(100svh - var(--mobile-section-offset, 2.75rem));
+      min-height: calc(100lvh - var(--mobile-section-offset, 2.75rem));
+    }
+
+    #projects :global(.section-title) {
+      font-size: clamp(2.25rem, 9.5vw, 2.5rem);
+      margin-bottom: var(--space-3);
+    }
+
+    .projects-list {
+      gap: var(--space-2);
+    }
+  }
 </style>
 
 <script>
@@ -73,6 +89,42 @@ const t = getDictionary(lang);
   const triggers = accordion?.querySelectorAll<HTMLButtonElement>('[data-project-toggle]');
 
   if (accordion && triggers) {
+    const mobileProjects = window.matchMedia('(max-width: 767px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let alignTimer: number | undefined;
+
+    const alignExpandedCard = (trigger: HTMLButtonElement): void => {
+      const card = trigger.closest<HTMLElement>('.project-card');
+      if (!card || trigger.getAttribute('aria-expanded') !== 'true') return;
+
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 62;
+      const desiredTop = headerBottom + 16;
+      const rect = card.getBoundingClientRect();
+      const behavior: ScrollBehavior = reducedMotion.matches ? 'instant' : 'smooth';
+
+      if (rect.top < desiredTop) {
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + rect.top - desiredTop),
+          behavior,
+        });
+        return;
+      }
+
+      const bottomMargin = 12;
+      if (rect.bottom > window.innerHeight - bottomMargin) {
+        const neededDelta = rect.bottom - (window.innerHeight - bottomMargin);
+        const maxDelta = Math.max(0, rect.top - desiredTop);
+        const delta = Math.min(neededDelta, maxDelta);
+        if (delta > 4) {
+          window.scrollTo({
+            top: window.scrollY + delta,
+            behavior,
+          });
+        }
+      }
+    };
+
     accordion.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return;
       const clicked = event.target.closest<HTMLButtonElement>('[data-project-toggle]');
@@ -89,6 +141,22 @@ const t = getDictionary(lang);
         panel.setAttribute('aria-hidden', String(!expanded));
         panel.inert = !expanded;
       });
+
+      if (alignTimer !== undefined) {
+        window.clearTimeout(alignTimer);
+        alignTimer = undefined;
+      }
+
+      if (open && mobileProjects.matches) {
+        if (reducedMotion.matches) {
+          window.requestAnimationFrame(() => alignExpandedCard(clicked));
+        } else {
+          alignTimer = window.setTimeout(() => {
+            alignTimer = undefined;
+            alignExpandedCard(clicked);
+          }, 320);
+        }
+      }
     });
   }
 </script>
