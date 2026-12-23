@@ -22,32 +22,39 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     <ul class="cert-grid">
       {
         certifications.map((cert) => (
-          <li class="cert-card" data-card-spotlight>
+          <li
+            class="cert-card"
+            data-card-spotlight
+            data-cert-id={cert.id}
+            data-action-kind={cert.action?.kind}
+          >
             <div class="cert-meta">
-              <div class="issuer">
-                <IssuerBadge issuerId={cert.issuerId} />
-                <span>{t.certifications.issuers[cert.issuerId]}</span>
+              <IssuerBadge issuerId={cert.issuerId} />
+              <div class="cert-meta-text">
+                <span class="issuer-name">{t.certifications.issuers[cert.issuerId]}</span>
+                <p class="date">{cert.date[lang]}</p>
               </div>
-              <p class="date">{cert.date[lang]}</p>
             </div>
             <h3>{cert.title[lang]}</h3>
-            {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
-            {cert.action?.kind === 'url' && (
-              <ExternalLink href={cert.action.url} lang={lang} class="btn btn-secondary verify">
-                {cert.action.label[lang]}
-              </ExternalLink>
-            )}
-            {(cert.action?.kind === 'dialog' || cert.action?.kind === 'documents') && (
-              <button
-                type="button"
-                class="btn btn-secondary verify"
-                data-dialog-trigger={dialogIdFor(cert.action.dialogId)}
-                aria-haspopup="dialog"
-                aria-controls={dialogIdFor(cert.action.dialogId)}
-              >
-                {cert.action.label[lang]}
-              </button>
-            )}
+            <div class="cert-foot">
+              {cert.detail && <p class="detail">{cert.detail[lang]}</p>}
+              {cert.action?.kind === 'url' && (
+                <ExternalLink href={cert.action.url} lang={lang} class="btn btn-secondary verify">
+                  {cert.action.label[lang]}
+                </ExternalLink>
+              )}
+              {(cert.action?.kind === 'dialog' || cert.action?.kind === 'documents') && (
+                <button
+                  type="button"
+                  class="btn btn-secondary verify"
+                  data-dialog-trigger={dialogIdFor(cert.action.dialogId)}
+                  aria-haspopup="dialog"
+                  aria-controls={dialogIdFor(cert.action.dialogId)}
+                >
+                  {cert.action.label[lang]}
+                </button>
+              )}
+            </div>
             {cert.action?.kind === 'documents' && (
               <CertificateGroupModal
                 dialogId={cert.action.dialogId}
@@ -99,19 +106,28 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
   .cert-meta {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2);
   }
 
-  .issuer {
+  .cert-meta-text {
     display: flex;
+    flex: 1;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .issuer-name {
     min-width: 0;
     color: var(--text-normal);
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.3;
+  }
+
+  .cert-foot {
+    display: contents;
   }
 
   .date {
@@ -148,7 +164,7 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     letter-spacing: normal;
   }
 
-  @media (min-width: 641px) {
+  @media (min-width: 768px) {
     .cert-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -169,9 +185,134 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 767px) {
+    #certifications {
+      min-height: calc(100svh - var(--mobile-section-offset, 2.75rem));
+      min-height: calc(100lvh - var(--mobile-section-offset, 2.75rem));
+    }
+
+    #certifications :global(.section-title) {
+      font-size: clamp(1.75rem, 7.8vw, 2.05rem);
+      line-height: 0.98;
+      margin-bottom: 0.625rem;
+    }
+
     .cert-grid {
-      gap: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4375rem;
+    }
+
+    .cert-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.125rem minmax(0, 1fr);
+      column-gap: 0.625rem;
+      row-gap: 2px;
+      align-items: start;
+      padding: 0.5625rem 0.6875rem;
+      border-radius: 0.875rem;
+    }
+
+    .cert-meta {
+      display: contents;
+    }
+
+    .cert-card :global(.issuer-badge) {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      width: 2.125rem;
+      height: 2.125rem;
+      border-radius: 0.5625rem;
+    }
+
+    .cert-meta-text {
+      grid-column: 2;
+      grid-row: 1;
+      gap: var(--space-2);
+    }
+
+    .issuer-name {
+      color: var(--text-muted);
+      font-size: 0.71875rem;
+      line-height: 1.25;
+    }
+
+    .date {
+      font-size: 0.6875rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .cert-foot {
+      grid-column: 2;
+      grid-row: 3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-1) var(--space-2);
+      margin-top: 2px;
+    }
+
+    .detail {
+      flex: 1 1 10.3125rem;
+      min-width: 0;
+      margin-bottom: 0;
+      color: var(--text-muted);
+      font-size: 0.71875rem;
+      line-height: 1.26;
+    }
+
+    .cert-card :global(.verify) {
+      position: static;
+      flex: 0 0 auto;
+      margin-top: 0;
+      margin-left: auto;
+      min-width: 0;
+      min-height: 1.625rem;
+      padding: 0.1875rem 0.625rem;
+      border-radius: var(--radius-small);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      background-color: #101010;
+      border: var(--border-width) solid var(--border-300);
+      color: var(--text-highlight);
+    }
+
+    .cert-card :global(.verify)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    .cert-card[data-cert-id='datathon'] :global(.verify) {
+      background-color: var(--text-highlight);
+      border-color: var(--text-highlight);
+      color: var(--surface-50);
+    }
+
+    .cert-card[data-action-kind='documents'] :global(.verify) {
+      border-color: var(--accent-border);
+    }
+
+    .cert-card:has(:focus-visible) {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    .cert-card :global(.verify):focus-visible {
+      outline: none;
     }
   }
 
