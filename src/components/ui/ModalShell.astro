@@ -23,7 +23,7 @@ const t = getDictionary(lang);
   aria-labelledby={`${dialogId}-title`}
 >
   <article class="modal-card">
-    <span class="modal-handle" aria-hidden="true"></span>
+    <span class="modal-handle" aria-hidden="true"><span class="modal-grip"></span></span>
     <header class="modal-header">
       <slot name="icon" />
       <div class="modal-heading">
@@ -212,18 +212,32 @@ const t = getDictionary(lang);
     }
 
     .modal-handle {
-      display: block;
+      display: flex;
       flex: none;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      height: var(--tap-target);
+      margin-bottom: -30px;
+      padding-top: 10px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .modal-grip {
       width: 36px;
       height: 4px;
-      margin: 10px auto 0;
       border-radius: 999px;
       background: var(--border-300);
     }
 
     .modal-header {
+      position: relative;
       gap: var(--space-2);
       padding: 14px var(--space-4) var(--space-3);
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
     }
 
     .modal-body {
@@ -259,11 +273,37 @@ const t = getDictionary(lang);
     .modal-close {
       margin-left: 0;
     }
+
+    .portfolio-modal::backdrop {
+      opacity: var(--sheet-backdrop-opacity, 1);
+    }
+
+    .portfolio-modal[data-sheet-state="dragging"],
+    .portfolio-modal[data-sheet-state="settling"] {
+      transform: translate3d(0, var(--sheet-offset, 0px), 0);
+    }
+
+    .portfolio-modal[data-sheet-state="dragging"] .modal-handle,
+    .portfolio-modal[data-sheet-state="dragging"] .modal-header {
+      cursor: grabbing;
+    }
+
+    .portfolio-modal[data-sheet-state="dragging"] .modal-grip {
+      opacity: 0.65;
+    }
   }
 
   @media (width < 640px) and (prefers-reduced-motion: no-preference) {
-    .portfolio-modal[open] {
+    .portfolio-modal[open]:not([data-sheet-state]) {
       animation: sheet-enter 200ms ease-out;
+    }
+
+    .portfolio-modal[data-sheet-state="settling"] {
+      transition: transform 200ms ease-out;
+    }
+
+    .portfolio-modal[data-sheet-state="settling"]::backdrop {
+      transition: opacity 200ms ease-out;
     }
 
     @keyframes sheet-enter {
@@ -277,3 +317,115 @@ const t = getDictionary(lang);
     }
   }
 </style>
+
+<script>
+  interface SheetDrag {
+    pointerId: number;
+    surface: HTMLElement;
+    startY: number;
+    lastY: number;
+    lastTime: number;
+    delta: number;
+    velocity: number;
+  }
+
+  const mobile = window.matchMedia('(width < 640px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDialogElement>('.portfolio-modal').forEach((dialog) => {
+    let drag: SheetDrag | undefined;
+    let timer: number | undefined;
+
+    const clearStyles = (): void => {
+      dialog.style.removeProperty('--sheet-offset');
+      dialog.style.removeProperty('--sheet-backdrop-opacity');
+    };
+
+    const releaseDrag = (): void => {
+      const current = drag;
+      drag = undefined;
+      if (current?.surface.hasPointerCapture(current.pointerId)) {
+        current.surface.releasePointerCapture(current.pointerId);
+      }
+    };
+
+    const reset = (): void => {
+      window.clearTimeout(timer);
+      releaseDrag();
+      clearStyles();
+      dialog.removeAttribute('data-sheet-state');
+    };
+
+    const settle = (dismiss: boolean): void => {
+      releaseDrag();
+      dialog.dataset.sheetState = 'settling';
+      dialog.style.setProperty('--sheet-offset', dismiss ? `${dialog.offsetHeight + 16}px` : '0px');
+      dialog.style.setProperty('--sheet-backdrop-opacity', dismiss ? '0' : '1');
+
+      const complete = (): void => {
+        clearStyles();
+        if (dismiss && dialog.open) {
+          dialog.removeAttribute('data-sheet-state');
+          dialog.close();
+        } else if (dialog.open) {
+          dialog.dataset.sheetState = 'idle';
+        }
+      };
+
+      if (reducedMotion.matches) complete();
+      else timer = window.setTimeout(complete, 200);
+    };
+
+    dialog.addEventListener('pointerdown', (event) => {
+      if (!mobile.matches || !dialog.open || drag || dialog.dataset.sheetState === 'settling' || !event.isPrimary || event.button !== 0) return;
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('button, a, input, select, textarea, [role="button"]')) return;
+
+      const surface = event.target.closest<HTMLElement>('.modal-handle, .modal-header');
+      if (!surface) return;
+
+      event.preventDefault();
+      drag = {
+        pointerId: event.pointerId,
+        surface,
+        startY: event.clientY,
+        lastY: event.clientY,
+        lastTime: event.timeStamp,
+        delta: 0,
+        velocity: 0,
+      };
+      dialog.dataset.sheetState = 'dragging';
+      surface.setPointerCapture(event.pointerId);
+    });
+
+    dialog.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const elapsed = Math.max(1, event.timeStamp - drag.lastTime);
+      drag.velocity = (event.clientY - drag.lastY) / elapsed;
+      drag.lastY = event.clientY;
+      drag.lastTime = event.timeStamp;
+      drag.delta = Math.max(0, event.clientY - drag.startY);
+      dialog.style.setProperty('--sheet-offset', `${drag.delta}px`);
+      dialog.style.setProperty('--sheet-backdrop-opacity', String(Math.max(0, 1 - drag.delta / dialog.offsetHeight)));
+    });
+
+    const finish = (event: PointerEvent): void => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const released = event.type === 'pointerup';
+      const delta = released ? Math.max(0, event.clientY - drag.startY) : drag.delta;
+      const elapsed = Math.max(1, event.timeStamp - drag.lastTime);
+      const releaseVelocity = (event.clientY - drag.lastY) / elapsed;
+      const flick = released && elapsed < 80 &&
+        Math.max(drag.velocity, releaseVelocity) > 0.5 && delta >= 36;
+      settle(delta >= 90 || delta >= dialog.offsetHeight * 0.25 || flick);
+    };
+
+    dialog.addEventListener('pointerup', finish);
+    dialog.addEventListener('pointercancel', finish);
+    dialog.addEventListener('lostpointercapture', (event) => {
+      if (drag && event.pointerId === drag.pointerId) settle(false);
+    });
+    dialog.addEventListener('close', reset);
+    mobile.addEventListener('change', reset);
+  });
+</script>

@@ -462,6 +462,10 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 			--section-end-padding: var(--section-anchor-padding);
 			--section-scroll-margin: calc(var(--header-height) - var(--section-anchor-padding) + var(--space-4));
 		}
+
+		body {
+			padding-bottom: var(--nav-scroll-tail, 0px);
+		}
 	}
 
 	@media (width < 768px) {

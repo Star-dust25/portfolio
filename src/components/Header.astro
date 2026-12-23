@@ -340,6 +340,17 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
   const panel = header?.querySelector<HTMLElement>('[data-nav-panel]');
 
   if (header && toggle && panel) {
+    const mobileNavigation = window.matchMedia('(width < 1024px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const root = document.documentElement;
+    let navigationFrame: number | undefined;
+
+    const resetNavigation = (): void => {
+      if (navigationFrame !== undefined) window.cancelAnimationFrame(navigationFrame);
+      navigationFrame = undefined;
+      root.style.removeProperty('--nav-scroll-tail');
+    };
+
     const setOpen = (open: boolean): void => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute(
@@ -360,12 +371,13 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
         if (window.location.pathname !== homePath) return;
 
         event.preventDefault();
+        resetNavigation();
+        setOpen(false);
         window.history.replaceState(null, '', window.location.pathname);
-        const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
+        const behavior: ScrollBehavior = mobileNavigation.matches || reducedMotion.matches
+          ? 'instant'
           : 'smooth';
         window.scrollTo({ top: 0, behavior });
-        setOpen(false);
       });
     });
 
@@ -377,8 +389,42 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
     });
 
     panel.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a');
+      if (!link) return;
+      setOpen(false);
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const destination = new URL(link.href);
+      if (!link.matches('.nav-link') || destination.pathname !== window.location.pathname || !destination.hash) return;
+      const section = document.getElementById(destination.hash.slice(1));
+      const heading = section?.querySelector<HTMLElement>('h2');
+      if (!heading) return;
+
+      event.preventDefault();
+      resetNavigation();
+      if (window.location.hash !== destination.hash) window.history.pushState(null, '', destination.hash);
+
+      navigationFrame = window.requestAnimationFrame(() => {
+        navigationFrame = undefined;
+        const isMobile = mobileNavigation.matches;
+        const gap = isMobile ? 22 : 32;
+        const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom - gap);
+
+        if (isMobile) {
+          const extra = Math.max(0, Math.ceil(top - (root.scrollHeight - window.innerHeight)));
+          if (extra > 0) root.style.setProperty('--nav-scroll-tail', `${extra}px`);
+        }
+
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        window.scrollTo({ top, behavior: isMobile || reducedMotion.matches ? 'instant' : 'smooth' });
+      });
     });
+
+    mobileNavigation.addEventListener('change', resetNavigation);
+    window.addEventListener('popstate', resetNavigation);
+    window.addEventListener('hashchange', resetNavigation);
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
