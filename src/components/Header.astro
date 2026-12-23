@@ -12,6 +12,7 @@ const { lang } = Astro.props;
 const homeUrl = getRelativeLocaleUrl(lang, '');
 ---
 
+<div class="header-shield" aria-hidden="true"></div>
 <header class="header" data-header data-home-path={homeUrl}>
   <div class="container header-container">
     <a href={homeUrl} class="logo" aria-label={ui.homeLabel[lang]} data-home-link>
@@ -85,6 +86,22 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
 </header>
 
 <style>
+  .header-shield {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    height: calc(var(--header-top) + var(--header-bar-height));
+    z-index: calc(var(--z-header) - 1);
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      var(--surface-50) 0,
+      var(--surface-50) var(--header-top),
+      rgb(10 10 10 / 92%) calc(var(--header-top) + var(--header-bar-height) / 2),
+      transparent 100%
+    );
+  }
+
   .header {
     position: fixed;
     top: var(--header-top);
@@ -229,7 +246,7 @@ const homeUrl = getRelativeLocaleUrl(lang, '');
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  @media (max-width: 1000px) {
+  @media (width < 1024px) {
     .header-container {
       gap: var(--space-2);
       padding-inline: var(--space-3);

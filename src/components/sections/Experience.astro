@@ -77,8 +77,8 @@ const t = getDictionary(lang);
 
 <style>
   #experience {
-    scroll-margin-top: 0;
-    padding-block: var(--section-anchor-padding) var(--space-6);
+    scroll-margin-top: var(--section-scroll-margin);
+    padding-block: var(--section-anchor-padding) var(--section-end-padding, var(--space-6));
   }
 
   #experience > .container {

@@ -66,8 +66,8 @@ const t = getDictionary(lang);
 
 <style>
   #about {
-    scroll-margin-top: 0;
-    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) calc(var(--space-6) + var(--space-2));
+    scroll-margin-top: var(--section-scroll-margin);
+    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) var(--section-end-padding, calc(var(--space-6) + var(--space-2)));
   }
 
   #about > .container {

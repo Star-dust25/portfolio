@@ -236,6 +236,7 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		--header-bar-height: 4.375rem;
 		--header-height: calc(var(--header-top) + var(--header-bar-height) + var(--space-2));
 		--section-anchor-padding: calc(var(--header-height) + var(--space-5));
+		--section-scroll-margin: 0px;
 		--footer-height: calc(var(--tap-target) + var(--space-4) * 2 + var(--border-width));
 		--tap-target: 44px;
 		--measure: 65ch;
@@ -452,10 +453,13 @@ const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 		background-color: var(--surface-50);
 	}
 
-	@media (max-width: 1000px) {
+	@media (width < 1024px) {
 		:root {
 			--header-top: var(--space-3);
 			--header-bar-height: 3.75rem;
+			--section-anchor-padding: 2.5rem;
+			--section-end-padding: var(--section-anchor-padding);
+			--section-scroll-margin: calc(var(--header-height) - var(--section-anchor-padding) + var(--space-4));
 		}
 	}
 

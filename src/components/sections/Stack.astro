@@ -33,8 +33,8 @@ const t = getDictionary(lang);
 
 <style>
   #stack {
-    scroll-margin-top: 0;
-    padding-block: var(--section-anchor-padding) var(--space-7);
+    scroll-margin-top: var(--section-scroll-margin);
+    padding-block: var(--section-anchor-padding) var(--section-end-padding, var(--space-7));
   }
 
   #stack > .container {

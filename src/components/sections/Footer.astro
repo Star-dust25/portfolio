@@ -50,6 +50,12 @@ const t = getDictionary(Astro.props.lang);
     color: var(--accent-text);
   }
 
+  @media (width < 1024px) {
+    .footer {
+      min-height: auto;
+    }
+  }
+
   @media (max-width: 640px) {
     .footer-container {
       flex-direction: column;

@@ -67,8 +67,8 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
 
 <style>
   #certifications {
-    scroll-margin-top: 0;
-    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) var(--space-7);
+    scroll-margin-top: var(--section-scroll-margin);
+    padding-block: calc(var(--section-anchor-padding) - var(--border-width)) var(--section-end-padding, var(--space-7));
   }
 
   #certifications > .container {
