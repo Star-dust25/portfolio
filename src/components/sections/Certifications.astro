@@ -187,6 +187,7 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
 
   @media (max-width: 767px) {
     #certifications {
+      --cert-mobile-offset: 178px;
       min-height: auto;
     }
 
@@ -194,32 +195,33 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
       font-size: clamp(1.65rem, 6.8vw, 1.9rem);
       line-height: 1;
       letter-spacing: 0.5px;
-      margin-bottom: 0.875rem;
+      margin-bottom: 1.125rem;
+    }
+
+    :global(html[lang='en']) #certifications {
+      --cert-mobile-offset: 199px;
     }
 
     :global(html[lang='en']) #certifications :global(.section-title) {
       font-size: clamp(1.45rem, 6.2vw, 1.85rem);
-      margin-bottom: 0.75rem;
-    }
-
-    :global(html[lang='en']) .cert-card {
-      min-height: 178px;
-      padding-block: 0.875rem;
+      margin-bottom: var(--space-4);
     }
 
     .cert-grid {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 1.125rem;
     }
 
     .cert-card {
       position: static;
       display: flex;
       flex-direction: column;
-      gap: 0.3125rem;
-      min-height: 185px;
-      padding: 0.9375rem var(--space-4);
+      justify-content: space-between;
+      gap: 0.25rem;
+      min-height: clamp(168px, calc((100svh - var(--cert-mobile-offset)) / 3), 236px);
+      min-height: clamp(168px, calc((100lvh - var(--cert-mobile-offset)) / 3), 236px);
+      padding: 0.875rem var(--space-4);
       border-radius: var(--radius-ui);
     }
 
@@ -227,7 +229,7 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      margin-bottom: 0.4375rem;
+      margin-bottom: var(--space-1);
     }
 
     .cert-card :global(.issuer-badge) {
@@ -264,10 +266,10 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
     }
 
     .detail {
-      margin-bottom: 0.4375rem;
+      margin-bottom: var(--space-1);
       color: #a1a1aa;
       font-size: 0.8125rem;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .cert-card :global(.verify) {
