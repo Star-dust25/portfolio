@@ -187,113 +187,102 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
 
   @media (max-width: 767px) {
     #certifications {
-      min-height: calc(100svh - var(--mobile-section-offset, 2.75rem));
-      min-height: calc(100lvh - var(--mobile-section-offset, 2.75rem));
+      min-height: auto;
     }
 
     #certifications :global(.section-title) {
-      font-size: clamp(1.625rem, 6.8vw, 1.95rem);
-      line-height: 0.95;
-      margin-bottom: var(--space-2);
+      font-size: clamp(1.65rem, 6.8vw, 1.9rem);
+      line-height: 1;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.875rem;
+    }
+
+    :global(html[lang='en']) #certifications :global(.section-title) {
+      font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+      margin-bottom: 0.75rem;
+    }
+
+    :global(html[lang='en']) .cert-card {
+      min-height: 178px;
+      padding-block: 0.875rem;
     }
 
     .cert-grid {
       display: flex;
       flex-direction: column;
-      gap: 0.375rem;
+      gap: var(--space-3);
     }
 
     .cert-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 2rem minmax(0, 1fr);
-      column-gap: 0.625rem;
-      row-gap: 2px;
-      align-items: start;
-      padding: var(--space-2) 0.6875rem;
-      border-radius: 0.875rem;
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3125rem;
+      min-height: 185px;
+      padding: 0.9375rem var(--space-4);
+      border-radius: var(--radius-ui);
     }
 
     .cert-meta {
-      display: contents;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.4375rem;
     }
 
     .cert-card :global(.issuer-badge) {
-      grid-column: 1;
-      grid-row: 1 / span 3;
-      width: 2rem;
-      height: 2rem;
-      border-radius: var(--radius-small);
+      width: 2.125rem;
+      height: 2.125rem;
+      border-radius: 0.5625rem;
     }
 
     .cert-meta-text {
-      grid-column: 2;
-      grid-row: 1;
       gap: var(--space-2);
     }
 
     .issuer-name {
-      color: var(--text-muted);
-      font-size: 0.71875rem;
-      line-height: 1.22;
+      color: #d4d4d8;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.2;
     }
 
     .date {
-      font-size: 0.6875rem;
-      line-height: 1.22;
+      font-size: 0.71875rem;
+      line-height: 1.2;
     }
 
     h3 {
-      grid-column: 2;
-      grid-row: 2;
-      font-size: 0.90625rem;
-      font-weight: 600;
-      line-height: 1.15;
-    }
-
-    .cert-foot {
-      grid-column: 2;
-      grid-row: 3;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 3px var(--space-2);
-      margin-top: 1px;
-    }
-
-    .detail {
-      flex: 1 1 10.3125rem;
-      min-width: 0;
-      margin-bottom: 0;
-      color: var(--text-muted);
-      font-size: 0.71875rem;
-      line-height: 1.22;
-    }
-
-    .cert-card :global(.verify) {
-      position: static;
-      flex: 0 0 auto;
-      margin-top: 0;
-      margin-left: auto;
-      min-width: 0;
-      min-height: 1.5rem;
-      padding: 2px 0.5625rem;
-      border-radius: var(--radius-small);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
-      background-color: #101010;
-      border: var(--border-width) solid var(--border-300);
+      font-size: 1.03125rem;
+      font-weight: 700;
+      line-height: 1.24;
       color: var(--text-highlight);
     }
 
-    .cert-card :global(.verify)::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
+    .cert-foot {
+      display: contents;
+    }
+
+    .detail {
+      margin-bottom: 0.4375rem;
+      color: #a1a1aa;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    .cert-card :global(.verify) {
+      align-self: stretch;
+      width: 100%;
+      margin-top: auto;
+      min-height: var(--tap-target);
+      padding: 0 var(--space-4);
+      border-radius: var(--space-3);
+      font-size: 0.84375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      background-color: #101010;
+      border: var(--border-width) solid var(--border-300);
+      color: var(--text-highlight);
     }
 
     .cert-card[data-cert-id='datathon'] :global(.verify) {
@@ -304,15 +293,6 @@ const dialogIdFor = (id: string): string => id === 'datathon-evidence' ? `${id}-
 
     .cert-card[data-action-kind='documents'] :global(.verify) {
       border-color: var(--accent-border);
-    }
-
-    .cert-card:has(:focus-visible) {
-      outline: 2px solid var(--accent-text);
-      outline-offset: 2px;
-    }
-
-    .cert-card :global(.verify):focus-visible {
-      outline: none;
     }
   }
 
